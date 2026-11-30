@@ -21,6 +21,7 @@ generation:
   model: claude-opus-5-5
   effort: low              # short grounded answers do not need deep thinking
   max_tokens: 2000
+  retrieval_only_passages: 2   # run 2 fix: quote the best two passages of the best document (run 1: 1)
 
 input:
   max_chars: 500

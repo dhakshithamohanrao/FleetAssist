@@ -45,11 +45,21 @@ def _result(text, mode, hits=(), refused=False, best=0.0, notice="") -> dict:
             "hits": list(hits)}
 
 
-def quote_best(hits: list[dict]) -> str:
-    """Retrieval-only answer: the best passage itself, followed by its source."""
-    best = hits[0]
-    body = best["text"].split("\n", 1)[1] if "\n" in best["text"] else best["text"]
-    return f"{body.strip()}\n\nSource: {best['title']}, {best['section']}."
+def best_document_passages(hits: list[dict], n: int = 1) -> list[dict]:
+    """The best hit plus up to n-1 further hits from the same document, best first."""
+    doc = hits[0]["doc_id"]
+    return [h for h in hits if h["doc_id"] == doc][:max(1, n)]
+
+
+def quote_best(hits: list[dict], n: int = 1) -> str:
+    """Retrieval-only answer: the best passage(s) of the best document, with their source."""
+    parts = []
+    for h in best_document_passages(hits, n):
+        body = h["text"].split("\n", 1)[1] if "\n" in h["text"] else h["text"]
+        parts.append(f"**{h['section']}**\n\n{body.strip()}" if n > 1 else body.strip())
+    first = hits[0]
+    sections = ", ".join(h["section"] for h in best_document_passages(hits, n))
+    return "\n\n".join(parts) + f"\n\nSource: {first['title']}, {sections}."
 
 
 def answer(question: str, mode: str | None = None, res: Resources | None = None) -> dict:
@@ -78,4 +88,6 @@ def answer(question: str, mode: str | None = None, res: Resources | None = None)
                 return _result(text, "llm", [] if refused else relevant, refused, best)
             except LLMUnavailable as e:
                 mode, notice = "retrieval_only", f"{e} Showing the best matching passage."
-    return _result(quote_best(relevant), "retrieval_only", relevant[:1], False, best, notice)
+    n = cfg["generation"].get("retrieval_only_passages", 1)
+    return _result(quote_best(relevant, n), "retrieval_only",
+                   best_document_passages(relevant, n), False, best, notice)

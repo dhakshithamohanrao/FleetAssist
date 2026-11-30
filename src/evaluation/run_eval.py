@@ -55,7 +55,7 @@ def run_variants(questions: list[dict], log=print) -> tuple[pd.DataFrame, dict]:
     hit_rates["keyword_baseline"] = top3_hit_rate(questions, kw_hits)
     for q, hits in zip(questions, kw_hits):
         rows.append(_row("keyword_baseline", q, [h["doc_id"] for h in hits[:3]],
-                         hits[0]["score"], False, hits[:1], quote_best(hits), "retrieval_only"))
+                         hits[0]["score"], False, hits[:1], quote_best(hits, 1), "retrieval_only"))
     log(f"keyword_baseline done, top-3 hit rate {hit_rates['keyword_baseline']:.2f}")
 
     emb_hits = [search(q["question"], res.index, res.embedder, res.glossary, top_k)
