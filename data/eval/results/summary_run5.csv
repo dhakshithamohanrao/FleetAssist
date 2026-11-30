@@ -1,0 +1,3 @@
+run,variant,questions,top3_hit_rate,share_correct,share_correct_or_partly,source_accuracy,refusals_right,wrong_refusals,keyword_match
+run5,keyword_baseline,36,0.933,0.233,0.3,0.733,0/6,0/30,0.3
+run5,embedding_retrieval_only,36,0.933,0.533,0.567,0.724,3/6,1/30,0.55

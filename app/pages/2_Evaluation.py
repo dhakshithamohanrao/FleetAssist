@@ -21,8 +21,8 @@ st.title("Evaluation")
 st.caption("Fixed test questions written from the documents before looking at any answer. "
            "Each answer is labelled correct, partly, wrong or refused_ok.")
 
-runs = sorted(results.glob("run_*.csv"),                                  # by time, final last
-              key=lambda p: (p.stem.startswith("run_final"), p.stem[-13:]))
+runs = sorted(results.glob("run_*.csv"),                  # by time; in the same minute, final last
+              key=lambda p: (p.stem[-13:], p.stem.startswith("run_final")))
 order = [p.stem[4:-14] for p in runs]                                     # run names, oldest first
 summaries = sorted(results.glob("summary_*.csv"),
                    key=lambda p: order.index(p.stem[8:]) if p.stem[8:] in order else 99)

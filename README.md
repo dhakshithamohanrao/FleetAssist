@@ -141,20 +141,24 @@ first, then reviewed by hand; notes in the `review_note` column of each run CSV)
 | run3 | added 2 checklists + 1 work instruction | 42% | 46% | 68% | 1/5 | 1/26 |
 | run4 | merged their too-short sections | 50% | 54% | 72% | 1/5 | 1/26 |
 | final | threshold 0.35 → 0.41, 36 questions incl. holdout | 47% | 50% | 72% | 3/6 | 1/30 |
+| **run5** | **steps first: "how do I…" questions show the *Ablauf* (steps) section of the best document first** | **53%** | **57%** | 72% | 3/6 | 1/30 |
 
-**Embedding search vs. keyword baseline (TF-IDF)**, final run: top-3 hit rate 93% vs 93% (a tie;
-in run 4 TF-IDF was even ahead, 96% vs 92%), correct answers 47% vs 23%. So embedding search does
+**Embedding search vs. keyword baseline (TF-IDF)**, run 5: top-3 hit rate 93% vs 93% (a tie;
+in run 4 TF-IDF was even ahead, 96% vs 92%), correct answers 53% vs 23%. So embedding search does
 **not** find the right document more often on this small corpus, but it picks more useful
-passages and doubles the share of correct answers. It stays the default.
+passages and more than doubles the share of correct answers. It stays the default.
 
-**Biggest failure group: retrieval of the right section (14 of 19 misses).** The right document is
-almost always found, but the quoted passage is a neighbouring section (for "how do I book a pool
-car" the booking rules instead of the booking steps). **Second: the refusal threshold.**
+**Biggest failure group: retrieval of the right section (12 of 17 misses in run 5, down from 14).**
+The right document is almost always found, but the quoted passage can be a neighbouring section.
+Run 5 fixed this for "how do I…" questions (for "how do i book a pool car" the answer now shows the
+booking steps instead of the scope paragraph); fact questions ("how long are damage files kept")
+still miss. **Second: the refusal threshold.**
 In-scope questions score 0.42-0.75, out-of-scope 0.26-0.63, so no single threshold separates them;
-"Kfz-Steuer for a new car" (0.63) is still answered. **Holdout:** only 1 of 4 unseen in-scope
-questions was correct, so the improvements do not fully carry over.
+"Kfz-Steuer for a new car" (0.63) is still answered. **Holdout:** 2 of 4 held-back in-scope
+questions are correct in run 5 (1 of 4 in the final run). They were seen once in the final run,
+so they are no longer fully unseen; the steps-first rule was written without looking at them.
 
-Against the blueprint targets: answer quality 50% correct-or-partly (target 80%, **not met**),
+Against the blueprint targets: answer quality 57% correct-or-partly (target 80%, **not met**),
 source accuracy 72% (target 85%, **not met**), safe refusal 3/6 (target 4/5, **not met**),
 reliability (empty / long / unknown input give a message, not a crash: **met**),
 reproducibility (one command each for index and scores: **met**). These are retrieval-only
@@ -201,7 +205,7 @@ FleetAssist/
 ├── pipelines/              build_index.py, run_eval.py
 ├── scripts/run_all.ps1     index, tests, evaluation and app in one go
 ├── notebooks/              01_question_analysis.md (the 20 likely user questions)
-├── tests/                  chunker, retriever, answerer, metrics, feedback (24 tests)
+├── tests/                  chunker, retriever, answerer, metrics, feedback (34 tests)
 ├── docs/                   screenshots/, COMMAND_LOG.md
 ├── NOTES.md                phase-by-phase log, run history, decisions
 ├── requirements.txt        packages; requirements-lock.txt = exact versions
@@ -211,7 +215,7 @@ FleetAssist/
 ## Limitations and next steps
 - **Small, self-written corpus, tuned on its own questions.** Scores may not carry over; the
   holdout set already shows that.
-- **Section retrieval is the weak spot.** Next: score the language-model mode (it sees all four
+- **Section retrieval is still the weak spot for fact questions.** Next: score the language-model mode (it sees all four
   passages), add a cross-encoder re-ranker, or index each step list together with its purpose.
 - **Refusal by similarity alone cannot separate fleet-sounding off-topic questions.** Next: a topic
   check or the language model's own refusal rule.

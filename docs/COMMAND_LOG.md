@@ -69,3 +69,10 @@ Or in VS Code: Ctrl+Shift+P -> "Tasks: Run Task" -> "FleetAssist: run everything
 .venv\Scripts\streamlit run app\Home.py --server.port 8601
 # screenshots taken with headless Chrome into docs\screenshots\
 ```
+
+## Run 5 - steps first
+```powershell
+.venv\Scripts\python -m pytest -q                                  # 34 passed
+.venv\Scripts\python pipelines\run_eval.py --name run5 --split all
+```
+Result: correct 47% -> 53%, correct or partly 50% -> 57%; see NOTES.md (Run 5).

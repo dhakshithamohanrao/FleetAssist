@@ -40,3 +40,10 @@ def test_llm_mode_without_key_falls_back(monkeypatch):
     r = answer("Wie buche ich ein Poolfahrzeug?", mode="llm")
     assert r["mode"] == "retrieval_only" and r["notice"]
     assert not r["refused"]
+
+
+def test_how_to_question_leads_with_the_steps_section():
+    r = ask("How do I book a pool car?")
+    assert r["sources"][0]["doc_id"] == "FA-03"
+    assert r["sources"][0]["section"].startswith("Ablauf")
+    assert "Neue Buchung" in r["answer"]

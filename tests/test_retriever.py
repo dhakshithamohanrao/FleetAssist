@@ -46,3 +46,18 @@ def test_keyword_baseline_has_the_same_interface():
     hits = kw.search("Schlüsselkasten öffnet nicht", GLOSSARY, k=3)
     assert len(hits) == 3 and hits[0]["score"] >= hits[1]["score"]
     assert hits[0]["doc_id"] == "FA-09"
+
+
+@pytest.mark.parametrize("q", ["How do I book a pool car?", "Was mache ich, wenn das Fach klemmt?",
+                               "Ich hatte einen Unfall, was muss ich tun?", "Wie buche ich ein Auto?",
+                               "warning light on, what now"])
+def test_how_to_questions_want_steps(q):
+    from src.retrieval.retriever import wants_steps
+    assert wants_steps(q)
+
+
+@pytest.mark.parametrize("q", ["Wie oft muss ich den Führerschein zeigen?", "Was kostet ein Kilometer?",
+                               "Wie lange werden Schadenakten aufbewahrt?", "Rückgabe"])
+def test_fact_questions_do_not_want_steps(q):
+    from src.retrieval.retriever import wants_steps
+    assert not wants_steps(q)

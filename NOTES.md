@@ -106,3 +106,24 @@ was reviewed by hand in each run (see `review_note`).
   `pip install -r requirements.txt`, `python pipelines/build_index.py` (12 documents, 85 chunks),
   `pytest -q` (24 passed), and a key-box question answered from FA-09 in retrieval-only mode.
 - Repository check: no `.env`, no index files, no feedback file, no logs tracked.
+
+## Run 5 - steps first (2026-11-30)
+Problem seen in the live app: "How do I book a pool car?" answered with the *Geltungsbereich*
+(scope) of FA-03 instead of its *Ablauf* (booking steps). The search finds the right document but
+ranks the scope paragraph higher, because it shares more words with the question.
+
+Fix (`src/retrieval/retriever.py`, `retrieval.steps_first: true`): if the question asks for a
+procedure ("wie buche ich", "was mache/muss ich", "was nun", "how do I", "what now", ...), put the
+best *Ablauf* section of the best document first; the passage the search liked best follows it,
+so nothing is lost. Fact questions ("wie oft", "wie lange", "was kostet") are left alone.
+The patterns were written from the question style, not from the holdout rows.
+
+| Run | Correct | Correct or partly | Keyword match | Holdout correct | Section misses |
+|---|---|---|---|---|---|
+| final | 47% | 50% | 0.47 | 1/4 | 14 |
+| run5 | 53% | 57% | 0.55 | 2/4 | 12 |
+
+Fixed: Q02 (book a pool car) and H04 (name a scanned document). No answer got worse.
+Still wrong: Q18 (parking fees: the wrong *document* is found, so the rule cannot help), fact
+questions whose fact sits in another section (Q10, Q21), and the threshold group.
+Tests: 34 passed (new: which questions count as "how do I", and the pool-car answer shows the steps).

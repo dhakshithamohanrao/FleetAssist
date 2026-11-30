@@ -11,7 +11,7 @@ from src.generation.llm_client import LLMUnavailable, generate, has_api_key
 from src.generation.prompt import INPUT_HINT, REFUSAL, SYSTEM_PROMPT, build_user_message
 from src.retrieval.embedder import Embedder
 from src.retrieval.index_store import Index, load_index
-from src.retrieval.retriever import search
+from src.retrieval.retriever import query_vector, rank, steps_first
 from src.utils.helpers import load_config, load_glossary, resolve
 
 
@@ -71,12 +71,15 @@ def answer(question: str, mode: str | None = None, res: Resources | None = None)
     if not q or len(q) > cfg["input"]["max_chars"]:
         return _result(INPUT_HINT, mode, refused=True)
 
-    hits = search(q, res.index, res.embedder, res.glossary, cfg["retrieval"]["top_k"])
+    q_vec = query_vector(q, res.embedder, res.glossary)
+    hits = rank(q_vec, res.index, cfg["retrieval"]["top_k"])
     best = hits[0]["score"]
     if best < cfg["retrieval"]["min_similarity"]:
         return _result(REFUSAL, mode, refused=True, best=best)
 
     relevant = [h for h in hits if h["score"] >= cfg["retrieval"]["min_similarity"]]
+    if cfg["retrieval"].get("steps_first", False):
+        relevant = steps_first(q, relevant, q_vec, res.index)
     notice = ""
     if mode == "llm":
         if not has_api_key():
