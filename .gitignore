@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.streamlit/secrets.toml
+data/index/*
+!data/index/.gitkeep
+data/feedback.csv
+logs/
+.ipynb_checkpoints/
+.pytest_cache/
