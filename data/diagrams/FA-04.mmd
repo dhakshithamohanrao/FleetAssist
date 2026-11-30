@@ -1,0 +1,18 @@
+%% FA-04 Fahrzeugausgabe und Fahrzeugrücknahme (fictional process, Werk Nordhafen)
+flowchart TD
+    A([Buchung bestätigt<br/><b>FleetBook</b>]) --> B[Ausweis oder Abhol-PIN<br/>am <b>KeyBox-Terminal</b>]
+    B --> C{Fach öffnet?}
+    C -- Nein --> C2[Vorgehen nach FA-09]
+    C -- Ja --> D[Übergabeprüfung Checkliste CL-01<br/><i>Nutzerin/Nutzer</i>]
+    D --> E{Schäden oder<br/>Verschmutzung?}
+    E -- Ja --> F[Vor Fahrtantritt melden mit Foto<br/><b>FleetBook</b>]
+    E -- Nein --> G[Kilometerstand bestätigen<br/><b>FleetBook</b>]
+    F --> G
+    G --> H([Fahrt])
+    H --> I{Rückgabe pünktlich?}
+    I -- Nein --> I2[Vorher in FleetBook verlängern<br/>sonst 25 Euro je Stunde]
+    I -- Ja --> J
+    I2 --> J[Abstellen, tanken/laden<br/>Rücknahmeprüfung CL-02]
+    J --> K[Kilometer + Tankstand eintragen<br/><b>FleetBook</b>]
+    K --> L[Schlüssel ins Rückgabefach<br/>Rückgabe bestätigen<br/><b>KeyBox-Terminal</b>]
+    L --> M([Buchung abgeschlossen<br/>Abrechnung in <b>CostTrack</b>])

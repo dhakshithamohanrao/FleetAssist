@@ -9,8 +9,10 @@ DOCS = load_documents(resolve(CFG["paths"]["knowledge_base"]))
 MAX = CFG["chunking"]["max_words"]
 
 
-def test_all_nine_documents_load_with_headers():
-    assert [d["doc_id"] for d in DOCS] == [f"FA-0{i}" for i in range(1, 10)]
+def test_all_documents_load_with_headers():
+    ids = [d["doc_id"] for d in DOCS]
+    assert {f"FA-0{i}" for i in range(1, 10)} <= set(ids)
+    assert {"CL-01", "CL-02", "AA-01"} <= set(ids)
     assert all(d["title"] and d["version"] for d in DOCS)
 
 

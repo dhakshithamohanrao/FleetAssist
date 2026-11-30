@@ -2,13 +2,13 @@
 doc_id: FA-06
 title: Schäden bearbeiten und Folgeprozesse
 owner_role: Fleet administration
-version: 1.0
+version: 1.1
 last_reviewed: 2026-11-30
 language: de
 ---
 
 ## Zweck
-Dieses Dokument beschreibt, wie ein Schaden an einem Fuhrparkfahrzeug gemeldet, bearbeitet, repariert und abgerechnet wird. Ziel ist eine vollständige Akte und eine schnelle Reparatur.
+Dieses Dokument beschreibt, wie ein Schaden an einem Fuhrparkfahrzeug gemeldet, bearbeitet, repariert und abgerechnet wird. Ziel ist eine vollständige Akte und eine schnelle Reparatur. Flussdiagramm: data/diagrams/FA-06.png.
 
 ## Geltungsbereich
 Gilt für alle Schäden an Fahrzeugen des fiktiven Werks Nordhafen: Unfälle, Parkschäden, Glasschäden, Vandalismus und technische Defekte.

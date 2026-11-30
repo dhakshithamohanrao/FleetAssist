@@ -4,6 +4,12 @@
   "options": { "cwd": "${workspaceFolder}" },
   "tasks": [
     {
+      "label": "FleetAssist: run everything (index, tests, evaluation, app)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File ${workspaceFolder}\\scripts\\run_all.ps1",
+      "problemMatcher": []
+    },
+    {
       "label": "FleetAssist: install packages",
       "type": "shell",
       "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt",

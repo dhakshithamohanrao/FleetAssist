@@ -2,13 +2,13 @@
 doc_id: FA-04
 title: Fahrzeugausgabe und Fahrzeugrücknahme
 owner_role: Fleet coordination
-version: 1.0
+version: 1.1
 last_reviewed: 2026-11-30
 language: de
 ---
 
 ## Zweck
-Dieses Dokument beschreibt die Übergabe eines gebuchten Fahrzeugs an die Nutzerin oder den Nutzer und die Rücknahme nach der Fahrt, einschließlich Schlüsselausgabe am KeyBox-Terminal.
+Dieses Dokument beschreibt die Übergabe eines gebuchten Fahrzeugs an die Nutzerin oder den Nutzer und die Rücknahme nach der Fahrt, einschließlich Schlüsselausgabe am KeyBox-Terminal. Flussdiagramm: data/diagrams/FA-04.png.
 
 ## Geltungsbereich
 Gilt für alle Poolfahrzeuge des fiktiven Werks Nordhafen, die über FleetBook gebucht wurden (siehe FA-03), an den Abholorten KeyBox-Terminal KB-01 (Halle 3) und KB-02 (Haupttor).

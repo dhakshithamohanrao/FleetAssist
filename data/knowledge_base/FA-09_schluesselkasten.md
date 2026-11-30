@@ -2,13 +2,13 @@
 doc_id: FA-09
 title: "Störung: Schlüsselkasten lässt sich nicht öffnen"
 owner_role: Fleet coordination
-version: 1.0
+version: 1.1
 last_reviewed: 2026-11-30
 language: de
 ---
 
 ## Zweck
-Dieses Dokument beschreibt, was Nutzerinnen und Nutzer tun, wenn sich der Schlüsselkasten (KeyBox-Terminal) bei der Fahrzeugabholung nicht öffnet. Ziel ist, dass das gebuchte Fahrzeug trotzdem pünktlich übergeben wird und die Störung dokumentiert ist.
+Dieses Dokument beschreibt, was Nutzerinnen und Nutzer tun, wenn sich der Schlüsselkasten (KeyBox-Terminal) bei der Fahrzeugabholung nicht öffnet. Ziel ist, dass das gebuchte Fahrzeug trotzdem pünktlich übergeben wird und die Störung dokumentiert ist. Flussdiagramm: data/diagrams/FA-09.png.
 
 ## Geltungsbereich
 Gilt für alle Mitarbeitenden des fiktiven Werks Nordhafen, die ein Dienst- oder Poolfahrzeug über FleetBook gebucht haben und den Schlüssel am KeyBox-Terminal in Halle 3 (Terminal KB-01) oder am Haupttor (Terminal KB-02) abholen. Es gilt auch für die Rückgabe, wenn das Fach für die Schlüsselrückgabe nicht aufgeht.

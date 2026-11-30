@@ -64,3 +64,35 @@ score 0.40-0.63, as high as real questions; one typo question (Q25) scored 0.24 
 Fix first: the retrieval group - show more of the best document, not one passage.
 Embedding search does **not** beat TF-IDF on the top-3 hit rate (tie at 0.92); it wins on
 answer quality because it picks better passages.
+
+## Phase 7 - Improvement round, diagrams, checklists
+Same 31 main questions in every run; the questions were never changed. Every embedding answer
+was reviewed by hand in each run (see `review_note`).
+
+| Run | What changed | Correct | Correct or partly | Source right | OOS refused | In-scope refused |
+|---|---|---|---|---|---|---|
+| run1 | baseline (one passage, threshold 0.35) | 0.35 | 0.46 | 0.76 | 1/5 | 1/26 |
+| run2 | **fix:** quote the best two passages of the best document | 0.46 | 0.54 | 0.76 | 1/5 | 1/26 |
+| run3 | added CL-01, CL-02, AA-01 (check that nothing broke) | 0.42 | 0.46 | 0.68 | 1/5 | 1/26 |
+| run4 | merged the too-short sections of CL-01/CL-02/AA-01 | 0.50 | 0.54 | 0.72 | 1/5 | 1/26 |
+| final | threshold 0.35 -> 0.41, plus 5 unseen holdout questions (36 total) | 0.47 | 0.50 | 0.72 | 3/6 | 1/30 |
+
+- **Fixed:** the biggest group (retrieval, 15 misses in run 1). Showing two passages of the best
+  document lifted correct answers from 35% to 46%.
+- **Something broke and was fixed:** the new checklists had 35-word "Zweck" sections that won the
+  search for "what do I check before driving" and "accident" questions but held no facts (run 3).
+  Merging them into the checklist sections (design rule: 80-250 words) fixed it (run 4).
+- **Threshold:** in-scope best scores are 0.42-0.75 (one typo question at 0.24); out-of-scope are
+  0.26-0.63. They overlap, so no threshold separates them. 0.41 refuses one more out-of-scope
+  question at no cost; Kfz-Steuer (0.63), Betriebsferien (0.46) and "company cars at another
+  plant" (0.51) are still answered. This needs the language-model mode (it is told to refuse) or
+  a topic check, not a better number.
+- **Still fails:** retrieval of the right *section* (14 misses), e.g. the booking steps for
+  "how do i book a pool car" come from "Buchungsregeln". **Holdout (unseen) questions:** 1 of 4
+  in-scope correct, 1 of 1 out-of-scope refused - the gains do not fully carry over, as the
+  blueprint warned for a small corpus tuned on its own questions.
+- Flowcharts: `data/diagrams/FA-04`, `FA-06`, `FA-09` (.mmd + .png), linked from the documents and
+  shown on the Knowledge Base page. PNGs exported with `@mermaid-js/mermaid-cli`.
+- Embedding vs keyword: top-3 hit rate is a tie (0.93 vs 0.93 in the final run), so embedding
+  search does **not** beat TF-IDF on finding the document. It does give twice the correct answers
+  (0.47 vs 0.23) because it picks more useful passages, so it stays the default.

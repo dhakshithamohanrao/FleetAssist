@@ -14,7 +14,7 @@ chunking:
 retrieval:
   embedding_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
   top_k: 4
-  min_similarity: 0.35     # starting value, tuned in Phase 7
+  min_similarity: 0.41     # Phase 7: run 1-4 used 0.35; 0.41 sits between the lowest in-scope (0.42) and an out-of-scope score (0.40)
 
 generation:
   mode: llm                # llm or retrieval_only (llm falls back to retrieval_only without a key)

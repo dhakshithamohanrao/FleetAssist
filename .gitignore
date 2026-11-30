@@ -10,3 +10,4 @@ logs/
 .ipynb_checkpoints/
 .pytest_cache/
 .claude/
+data/eval/results/*local_check*

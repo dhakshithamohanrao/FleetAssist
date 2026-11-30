@@ -44,3 +44,21 @@ Result: chat answers with sources; out-of-scope "Einkommensteuer" refused; thumb
 .venv\Scripts\python pipelines\run_eval.py --summarize data\eval\results\run_run1_20261130_1851.csv   # after hand review
 ```
 Result: see `data/eval/results/summary_run1.csv` and NOTES.md (Phase 6).
+
+## Phase 7 - Improvement round
+```powershell
+.venv\Scripts\python pipelines\run_eval.py --name run2           # after the two-passage fix
+npx @mermaid-js/mermaid-cli -i data\diagrams\FA-09.mmd -o data\diagrams\FA-09.png -b white -w 900 -s 2   # same for FA-04, FA-06
+.venv\Scripts\python pipelines\build_index.py                    # after adding CL-01, CL-02, AA-01
+.venv\Scripts\python pipelines\run_eval.py --name run3
+.venv\Scripts\python pipelines\build_index.py                    # after merging short sections
+.venv\Scripts\python pipelines\run_eval.py --name run4
+.venv\Scripts\python pipelines\run_eval.py --name final --split all   # threshold 0.41 + holdout
+```
+Results: `data/eval/results/summary_run1..4.csv`, `summary_final.csv`; table in NOTES.md (Phase 7).
+
+## Replay everything yourself
+```powershell
+.\scripts\run_all.ps1          # index, tests, evaluation (local_check, not committed), then the app
+```
+Or in VS Code: Ctrl+Shift+P -> "Tasks: Run Task" -> "FleetAssist: run everything".

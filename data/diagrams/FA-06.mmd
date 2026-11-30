@@ -1,0 +1,16 @@
+%% FA-06 Schäden bearbeiten (fictional process, Werk Nordhafen)
+flowchart TD
+    A([Fahrerin/Fahrer bemerkt Schaden]) --> B{Personen verletzt<br/>oder Fremdschaden?}
+    B -- Ja --> C[Notruf 112 / Polizei rufen<br/><i>Fahrerin/Fahrer</i>]
+    B -- Nein --> D{Fahrzeug fahrbereit?}
+    C --> D
+    D -- Nein --> E[Fleet coordination anrufen 4410<br/>Abschleppen + Ersatzfahrzeug<br/><i>Fleet coordination</i>]
+    D -- Ja --> F
+    E --> F[Schaden in 24 h melden<br/>Fotos + Schadenbericht SB-01<br/><b>FleetBook</b>]
+    F --> G[Meldung prüfen, Schadennummer SN<br/>Versicherung informieren<br/><i>Fleet administration</i>]
+    G --> H{Schaden über 1.500 Euro?}
+    H -- Ja --> I[Gutachter beauftragen]
+    H -- Nein --> J[Vertragswerkstatt beauftragen]
+    I --> J
+    J --> K[Schadenakte ablegen<br/><b>DocArchive</b>]
+    K --> L[Kosten verbuchen<br/><b>CostTrack</b><br/><i>Fleet controlling</i>]

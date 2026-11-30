@@ -1,0 +1,16 @@
+%% FA-09 Störung: Schlüsselkasten lässt sich nicht öffnen (fictional process, Werk Nordhafen)
+flowchart TD
+    A([Fach öffnet nicht]) --> B{Buchung bestätigt und<br/>Abholzeit erreicht?<br/><b>FleetBook</b>}
+    B -- Nein --> B2[Bis 15 Min. vor Beginn warten<br/>oder Buchung korrigieren]
+    B -- Ja --> C[Ausweis erneut / Abhol-PIN eingeben<br/><i>Nutzerin/Nutzer</i>]
+    C --> D{Fach offen?}
+    D -- Ja --> Z([Fahrzeug übernehmen, FA-04])
+    D -- Nein --> E{Display Offline<br/>oder schwarz?}
+    E -- Ja --> F[Taste Service 5 s drücken<br/>Neustart ca. 2 Min.<br/><b>KeyBox-Terminal</b>]
+    F --> C
+    E -- Nein --> G{Mo-Fr 6-18 Uhr?}
+    G -- Ja --> H[Fleet coordination anrufen 4410<br/>Freigabe aus der Ferne oder Ersatzschlüssel<br/><i>Fleet coordination</i>]
+    G -- Nein --> I[Pforte am Haupttor<br/>Notfallschlüssel + Pfortenbuch<br/><i>Werkschutz</i>]
+    H --> J[Störung melden, Kategorie KeyBox<br/><b>FleetBook</b> -> IT-Service]
+    I --> J
+    J --> Z
