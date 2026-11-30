@@ -106,6 +106,8 @@ if question:
     st.rerun()
 
 if not st.session_state.messages:
-    st.markdown("Pick an example in the sidebar, or type your own question below.")
+    st.info("Type your question in the box **at the bottom of the page** "
+            "(\"Ask a fleet question\") and press Enter, or pick an example in the sidebar.",
+            icon=":material/arrow_downward:")
 
 footer()
