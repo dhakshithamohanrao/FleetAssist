@@ -96,3 +96,13 @@ was reviewed by hand in each run (see `review_note`).
 - Embedding vs keyword: top-3 hit rate is a tie (0.93 vs 0.93 in the final run), so embedding
   search does **not** beat TF-IDF on finding the document. It does give twice the correct answers
   (0.47 vs 0.23) because it picks more useful passages, so it stays the default.
+
+## Phase 8 - Documentation and fresh-clone test
+- README: problem, screenshots, architecture (Mermaid, renders on GitHub), step-by-step quick
+  start, troubleshooting, before/after results, honest target check, limitations.
+- `pytest -q`: 24 passed. Pipeline code logs through `src/utils/logger.py` (console +
+  `logs/fleetassist.log`, git-ignored); the API key is never printed or logged.
+- Fresh clone test (2026-11-30): cloned from GitHub into an empty folder, new Python 3.12 venv,
+  `pip install -r requirements.txt`, `python pipelines/build_index.py` (12 documents, 85 chunks),
+  `pytest -q` (24 passed), and a key-box question answered from FA-09 in retrieval-only mode.
+- Repository check: no `.env`, no index files, no feedback file, no logs tracked.
