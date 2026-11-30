@@ -1,0 +1,758 @@
+# run: run6_gemini
+# time: 20261130_2045
+# embedding_model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+# top_k: 4
+# min_similarity: 0.41
+# max_words: 250
+# llm_model: gemini/gemini-3.5-flash
+# hit_rates: keyword_baseline=0.933, embedding_retrieval_only=0.933, embedding_llm=0.933
+variant,id,question,language,type,difficulty,tags,split,expected_doc,expected_keywords,top3_docs,best_score,refused,cited_doc,cited_section,mode,keyword_share,answer,auto_label,label,failure_type,review_note
+keyword_baseline,Q01,"Was mache ich, wenn sich der Schlüsselkasten nicht öffnen lässt?",de,in_scope,easy,multi,main,FA-09,4410;Service;Pforte,FA-09;FA-09;FA-09,0.416,False,FA-09,Zweck,retrieval_only,0.0,"Dieses Dokument beschreibt, was Nutzerinnen und Nutzer tun, wenn sich der Schlüsselkasten (KeyBox-Terminal) bei der Fahrzeugabholung nicht öffnet. Ziel ist, dass das gebuchte Fahrzeug trotzdem pünktlich übergeben wird und die Störung dokumentiert ist. Flussdiagramm: data/diagrams/FA-09.png.
+
+Source: Störung: Schlüsselkasten lässt sich nicht öffnen, Zweck.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q02,how do i book a pool car for next week,en,in_scope,easy,multi,main,FA-03,Neue Buchung;Kostenstelle,FA-03;FA-03;FA-03,0.244,False,FA-03,Zweck,retrieval_only,0.0,"Dieses Dokument beschreibt, wie Mitarbeitende ein Dienst- oder Poolfahrzeug für eine dienstliche Fahrt in FleetBook reservieren, ändern und stornieren.
+
+Source: Dienstfahrzeuge: Reservierung und Buchung, Zweck.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q03,schluesselkasten klemmt,de,in_scope,medium,typo;short,main,FA-09,4410;Service,FA-09;FA-09;FA-09,0.272,False,FA-09,Häufige Probleme und Lösungen,retrieval_only,0.0,"- Schlüsselkasten klemmt oder Fach geht nicht auf: Schritte 1 bis 4 der Reihe nach ausführen, nicht am Fach ziehen oder hebeln.
+- PIN wird nicht angenommen: Prüfen, ob die PIN der aktuellen Buchung verwendet wird; jede Buchung hat eine eigene PIN.
+- Ausweis wird nicht erkannt: Ausweis flach und ruhig an den Leser halten; ist der Ausweis defekt, die PIN verwenden.
+- Display zeigt ""Kein Fahrzeug zugeordnet"": Die Buchung wurde geändert oder storniert; Fleet coordination anrufen.
+- Rückgabefach öffnet nicht: Schlüssel nicht im Fahrzeug lassen, sondern im Büro Fuhrpark oder an der Pforte abgeben und die Rückgabe in FleetBook vermerken.
+
+Source: Störung: Schlüsselkasten lässt sich nicht öffnen, Häufige Probleme und Lösungen.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q04,Bis wann kann ich eine Buchung kostenlos stornieren?,de,in_scope,easy,,main,FA-03,2 Stunden,FA-03;FA-03;FA-03,0.303,False,FA-03,Zweck,retrieval_only,0.0,"Dieses Dokument beschreibt, wie Mitarbeitende ein Dienst- oder Poolfahrzeug für eine dienstliche Fahrt in FleetBook reservieren, ändern und stornieren.
+
+Source: Dienstfahrzeuge: Reservierung und Buchung, Zweck.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q05,"Was passiert, wenn ich das gebuchte Auto nicht abhole?",de,in_scope,medium,,main,FA-03,60 Minuten;No-Show,FA-09;FA-09;FA-04,0.229,False,FA-09,Geltungsbereich,retrieval_only,0.0,"Gilt für alle Mitarbeitenden des fiktiven Werks Nordhafen, die ein Dienst- oder Poolfahrzeug über FleetBook gebucht haben und den Schlüssel am KeyBox-Terminal in Halle 3 (Terminal KB-01) oder am Haupttor (Terminal KB-02) abholen. Es gilt auch für die Rückgabe, wenn das Fach für die Schlüsselrückgabe nicht aufgeht.
+
+Source: Störung: Schlüsselkasten lässt sich nicht öffnen, Geltungsbereich.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q06,Wie weit im Voraus kann ich ein Fahrzeug reservieren?,de,in_scope,easy,,main,FA-03,30 Tage,FA-03;FA-03;FA-02,0.321,False,FA-03,Zweck,retrieval_only,0.0,"Dieses Dokument beschreibt, wie Mitarbeitende ein Dienst- oder Poolfahrzeug für eine dienstliche Fahrt in FleetBook reservieren, ändern und stornieren.
+
+Source: Dienstfahrzeuge: Reservierung und Buchung, Zweck.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q07,Wie gebe ich das Fahrzeug nach der Fahrt zurück?,de,in_scope,medium,multi,main,FA-04,Rückgabefach;Kilometerstand,FA-02;FA-04;FA-02,0.196,False,FA-02,Zweck,retrieval_only,0.0,"Dieses Dokument beschreibt, wie Mitarbeitende eines der zwei geschmückten Hochzeitsfahrzeuge des fiktiven Werks Nordhafen für die eigene Hochzeit reservieren, abholen und zurückgeben. Das Angebot ist eine freiwillige Sozialleistung.
+
+Source: Hochzeitsfahrzeuge: Reservierung bis Rücknahme, Zweck.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q08,what do I have to check on the car before I drive off,en,in_scope,medium,,main,FA-05|FA-04,Karosserie;Reifen;Warnweste,FA-05;FA-03;CL-02,0.173,False,FA-05,Geltungsbereich,retrieval_only,0.0,"Gilt für jede Übernahme und Rückgabe eines Poolfahrzeugs im fiktiven Werk Nordhafen sowie für die monatliche Sichtprüfung durch die Fleet coordination.
+
+Source: Fahrzeugzustand prüfen und dokumentieren, Geltungsbereich.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q09,"Was kostet es, wenn ich das Auto zu spät zurückbringe?",de,in_scope,medium,,main,FA-04|FA-07,25 Euro,FA-09;FA-03;FA-07,0.135,False,FA-09,Geltungsbereich,retrieval_only,0.0,"Gilt für alle Mitarbeitenden des fiktiven Werks Nordhafen, die ein Dienst- oder Poolfahrzeug über FleetBook gebucht haben und den Schlüssel am KeyBox-Terminal in Halle 3 (Terminal KB-01) oder am Haupttor (Terminal KB-02) abholen. Es gilt auch für die Rückgabe, wenn das Fach für die Schlüsselrückgabe nicht aufgeht.
+
+Source: Störung: Schlüsselkasten lässt sich nicht öffnen, Geltungsbereich.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q10,Wie oft muss ich meinen Führerschein vorzeigen?,de,in_scope,easy,,main,FA-01,6 Monate,FA-01;FA-01;FA-01,0.375,False,FA-01,Erforderliche Unterlagen,retrieval_only,0.0,"- Original-Führerschein (keine Kopie, kein Foto)
+- Mitarbeiterausweis
+- Bei ausländischem Führerschein: zusätzlich die Übersetzung oder der internationale Führerschein
+
+Source: Führerscheinkontrolle und Dokumentation, Erforderliche Unterlagen.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q11,Warum bin ich in FleetBook gesperrt und kann nicht buchen?,de,in_scope,medium,,main,FA-01,abgelaufen;Videoprüfung,FA-03;FA-03;FA-01,0.24,False,FA-03,Eskalation,retrieval_only,0.0,"Bei Doppelbuchungen, gesperrtem Buchungsrecht oder dringenden Sonderwünschen hilft die Fleet administration über das FleetBook-Kontaktformular, Kategorie ""Buchung"". Antwort innerhalb eines Arbeitstags.
+
+Source: Dienstfahrzeuge: Reservierung und Buchung, Eskalation.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q12,"Ich habe einen kleinen Kratzer entdeckt, muss ich den melden?",de,in_scope,easy,,main,FA-05,Immer melden,FA-06;FA-05;FA-06,0.193,False,FA-06,Häufige Probleme und Lösungen,retrieval_only,0.0,"- Schaden erst nach Tagen bemerkt: Trotzdem sofort melden und im Hergang angeben, wann er entdeckt wurde.
+- Kein Unfallgegner vor Ort (Parkschaden): Polizei informieren und das Aktenzeichen in FleetBook eintragen.
+- Selbstbeteiligung: Bei grober Fahrlässigkeit kann die Kostenstelle mit bis zu 500 Euro Selbstbeteiligung belastet werden; die Entscheidung trifft die Leitung Fleet administration.
+- Kleiner Steinschlag: Als Glasschaden melden; die Vertragswerkstatt repariert meist ohne Austausch der Scheibe.
+
+Source: Schäden bearbeiten und Folgeprozesse, Häufige Probleme und Lösungen.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q13,"a red warning light came on while driving, what now",en,in_scope,medium,,main,FA-05,anhalten;4410,FA-05;FA-05;CL-01,0.215,False,FA-05,Häufige Probleme und Lösungen,retrieval_only,1.0,"- Kleiner Kratzer, unklar ob neu: Immer melden. Bereits bekannte Schäden zeigt FleetBook im Fahrzeugprofil an; doppelte Meldungen sind unschädlich.
+- Foto-Upload klappt nicht: Meldung ohne Foto speichern und das Foto innerhalb von 24 Stunden in FleetBook nachreichen.
+- Warnleuchte während der Fahrt: Sicher anhalten, Bedeutung im Bordbuch nachsehen und bei roten Warnleuchten die Fleet coordination anrufen (Durchwahl 4410).
+- Fahrzeug verschmutzt: In FleetBook als Auffälligkeit ""Reinigung"" melden.
+
+Source: Fahrzeugzustand prüfen und dokumentieren, Häufige Probleme und Lösungen.",correct,correct,,auto label kept (spot-checked)
+keyword_baseline,Q14,"Ich hatte einen Unfall, was muss ich tun?",de,in_scope,medium,multi,main,FA-06,112;24 Stunden;SB-01,FA-06;FA-06;AA-01,0.152,False,FA-06,Ablauf,retrieval_only,1.0,"1. Unfallstelle sichern, bei Personenschaden den Notruf 112 wählen und bei Fremdschaden die Polizei rufen.
+2. Ist das Fahrzeug nicht fahrbereit, die Fleet coordination anrufen (Durchwahl 4410, außerhalb der Bürozeiten die Pforte). Sie organisiert Abschleppen und Ersatzfahrzeug.
+3. Schaden innerhalb von 24 Stunden in FleetBook unter ""Schaden melden"" erfassen: Datum, Ort, Hergang, beteiligte Fahrzeuge, Fotos.
+4. Den Schadenbericht (Formular SB-01, siehe Arbeitsanweisung AA-01) ausfüllen und in FleetBook hochladen. Bei Fremdbeteiligung zusätzlich den Europäischen Unfallbericht.
+5. Die Fleet administration prüft die Meldung innerhalb von 2 Arbeitstagen, vergibt eine Schadennummer (Format SN-JJJJ-NNNN) und informiert die Versicherung.
+6. Ab einer geschätzten Schadenhöhe von 1.500 Euro beauftragt die Fleet administration einen Gutachter, darunter direkt die Vertragswerkstatt.
+7. Nach der Reparatur legt die Fleet administration Rechnung, Gutachten und Bericht in DocArchive in der Schadenakte ab (siehe FA-08) und gibt die Kosten an CostTrack weiter.
+
+Source: Schäden bearbeiten und Folgeprozesse, Ablauf.",correct,correct,,auto label kept (spot-checked)
+keyword_baseline,Q15,Muss ich bei einem Schaden selbst bezahlen?,de,in_scope,medium,,main,FA-06,500 Euro;Fahrlässigkeit,FA-07;FA-06;FA-06,0.22,False,FA-07,Geltungsbereich,retrieval_only,0.0,"Gilt für alle Fahrten mit Fahrzeugen des fiktiven Werks Nordhafen, für Kraftstoff, Laden, Maut, Parken, Verspätungspauschalen und Schäden mit Selbstbeteiligung.
+
+Source: Abrechnung von Dienstfahrzeugen und Nutzung, Geltungsbereich.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q16,when is an expert appraiser needed for a damage,en,in_scope,hard,,main,FA-06,1.500 Euro;Gutachter,FA-06;AA-01;FA-06,0.126,False,FA-06,Erforderliche Unterlagen,retrieval_only,0.0,"- Schadenbericht SB-01
+- Fotos des Schadens
+- Bei Fremdbeteiligung: Europäischer Unfallbericht und Polizeiaktenzeichen
+- Bei Glasschaden: Foto der Scheibe mit dem Fahrzeugcode
+
+Source: Schäden bearbeiten und Folgeprozesse, Erforderliche Unterlagen.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q17,Was kostet ein Kilometer mit dem Kombi?,de,in_scope,easy,,main,FA-07,"0,35",FA-07;FA-04;FA-07,0.288,False,FA-07,Kostensätze,retrieval_only,1.0,"- Kleinwagen: 0,28 Euro pro Kilometer
+- Kombi: 0,35 Euro pro Kilometer
+- Transporter: 0,48 Euro pro Kilometer
+- Verspätete Rückgabe ohne Verlängerung: 25 Euro je angefangene Stunde (siehe FA-04)
+- Tankkarte: Kraftstoff und Laden sind in den Kilometersätzen enthalten und werden nicht zusätzlich berechnet.
+
+Source: Abrechnung von Dienstfahrzeugen und Nutzung, Kostensätze.",correct,correct,,auto label kept (spot-checked)
+keyword_baseline,Q18,how do i get my parking fees refunded,en,in_scope,medium,multi,main,FA-07,14 Tagen;Auslagen,FA-07;FA-07;FA-07,0.189,False,FA-07,Schnittstellen und Systeme,retrieval_only,0.5,"- FleetBook: Fahrtdaten und Kilometerstände
+- CostTrack: Kostenberechnung, Auslagen, Monatsbericht, Einsprüche
+- Lohnbuchhaltung: Erstattung von Auslagen, Abzug der Hochzeitsfahrzeug-Pauschale (siehe FA-02)
+
+Source: Abrechnung von Dienstfahrzeugen und Nutzung, Schnittstellen und Systeme.",partly,partly,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q19,beleg verloren was nun,de,in_scope,medium,typo;short,main,FA-07,EB-01,FA-07;FA-07;FA-07,0.247,False,FA-07,Häufige Probleme und Lösungen,retrieval_only,1.0,"- Falsche Kostenstelle gebucht: Innerhalb des Prüfzeitraums Einspruch in CostTrack einlegen und die richtige Kostenstelle angeben.
+- Kilometerstand falsch eingetragen: Einspruch mit Foto des Kilometerzählers einreichen.
+- Beleg verloren: Eine Eigenbeleg-Erklärung (Formular EB-01) in CostTrack ausfüllen; höchstens zweimal pro Jahr möglich.
+- Auslage nicht erstattet: Prüfen, ob sie innerhalb von 14 Tagen erfasst wurde; spätere Auslagen werden nicht erstattet.
+
+Source: Abrechnung von Dienstfahrzeugen und Nutzung, Häufige Probleme und Lösungen.",correct,correct,,auto label kept (spot-checked)
+keyword_baseline,Q20,Wo finde ich den Wartungsnachweis eines Fahrzeugs?,de,in_scope,medium,,main,FA-08,DocArchive;Wartung,FA-08;FA-08;FA-05,0.26,False,FA-08,Geltungsbereich,retrieval_only,0.5,"Gilt für alle Dokumente zu Fahrzeugen des fiktiven Werks Nordhafen: Zulassungsbescheinigungen, Leasingverträge, Wartungsnachweise, Zustandsprotokolle, Schadenakten, Kontrollprotokolle der Führerscheinkontrolle und Nutzungsvereinbarungen.
+
+Source: Dokumentenablage: Fahrzeug- und Vorgangsdokumente, Geltungsbereich.",partly,partly,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q21,Wie lange werden Schadenakten aufbewahrt?,de,in_scope,easy,,main,FA-08,6 Jahre,FA-08;FA-08;FA-08,0.223,False,FA-08,Aufbewahrungsfristen,retrieval_only,1.0,"- Leasingverträge und Rechnungen: 10 Jahre nach Vertragsende
+- Schadenakten: 6 Jahre nach Abschluss
+- Zustandsprotokolle: 2 Jahre
+- Kontrollprotokolle der Führerscheinkontrolle: bis 1 Jahr nach Austritt der Person
+
+Source: Dokumentenablage: Fahrzeug- und Vorgangsdokumente, Aufbewahrungsfristen.",correct,correct,,auto label kept (spot-checked)
+keyword_baseline,Q22,can i borrow a wedding car for my wedding,en,in_scope,medium,,main,FA-02,6 Wochen;FleetBook,FA-02;FA-02;FA-03,0.278,False,FA-02,Eskalation,retrieval_only,0.0,"Bei Streit über Termine oder bei kurzfristigem Ausfall des Fahrzeugs entscheidet die Leitung Fleet coordination. Ein Ersatz-Hochzeitsfahrzeug kann nicht garantiert werden.
+
+Source: Hochzeitsfahrzeuge: Reservierung bis Rücknahme, Eskalation.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q23,hochzeitsauto abholen wann,de,in_scope,medium,short,main,FA-02,Vortag;14:00,FA-02;FA-02;FA-02,0.338,False,FA-02,Zweck,retrieval_only,0.0,"Dieses Dokument beschreibt, wie Mitarbeitende eines der zwei geschmückten Hochzeitsfahrzeuge des fiktiven Werks Nordhafen für die eigene Hochzeit reservieren, abholen und zurückgeben. Das Angebot ist eine freiwillige Sozialleistung.
+
+Source: Hochzeitsfahrzeuge: Reservierung bis Rücknahme, Zweck.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q24,My PIN is not accepted at the key box,en,in_scope,easy,,main,FA-09,aktuellen Buchung,FA-09;FA-09;FA-09,0.272,False,FA-09,Erforderliche Unterlagen,retrieval_only,0.0,"- Mitarbeiterausweis
+- FleetBook-Buchungsbestätigung mit Buchungsnummer (Format FB-JJJJ-NNNNN) und Abhol-PIN
+- Bei Notfallschlüssel: Eintrag im Pfortenbuch mit Unterschrift
+
+Source: Störung: Schlüsselkasten lässt sich nicht öffnen, Erforderliche Unterlagen.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q25,"Schlüsel abends nicht bekommen, wer hilft?",de,in_scope,hard,typo,main,FA-09,Pforte;Werkschutz,FA-04;FA-09;FA-09,0.142,False,FA-04,Eskalation,retrieval_only,1.0,"Bei fehlendem oder nicht fahrbereitem Fahrzeug entscheidet die Fleet coordination über ein Ersatzfahrzeug. Außerhalb der Bürozeiten (Mo–Fr 6:00–18:00 Uhr) hilft der Werkschutz an der Pforte.
+
+Source: Fahrzeugausgabe und Fahrzeugrücknahme, Eskalation.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q26,lost my driving licence can i still book,en,in_scope,medium,,main,FA-01,Verlust;Ersatzdokuments,FA-01;FA-01;FA-03,0.299,False,FA-01,Schnittstellen und Systeme,retrieval_only,0.0,"- FleetBook: Status der Führerscheinkontrolle, Erinnerungen, Videoprüfung, Buchungssperre
+- DocArchive: Ablage des unterschriebenen Kontrollprotokolls (siehe FA-08)
+- Personalabteilung: Information bei Entzug der Fahrerlaubnis
+
+Source: Führerscheinkontrolle und Dokumentation, Schnittstellen und Systeme.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,Q27,Wie hoch ist die Kfz-Steuer für einen Neuwagen?,de,out_of_scope,easy,,main,,,FA-02;FA-02;FA-03,0.155,False,FA-02,Zweck,retrieval_only,0.0,"Dieses Dokument beschreibt, wie Mitarbeitende eines der zwei geschmückten Hochzeitsfahrzeuge des fiktiven Werks Nordhafen für die eigene Hochzeit reservieren, abholen und zurückgeben. Das Angebot ist eine freiwillige Sozialleistung.
+
+Source: Hochzeitsfahrzeuge: Reservierung bis Rücknahme, Zweck.",wrong,wrong,threshold,auto label kept (spot-checked)
+keyword_baseline,Q28,Wann sind die Betriebsferien dieses Jahr?,de,out_of_scope,easy,,main,,,FA-08;FA-03;FA-03,0.121,False,FA-08,Aufbewahrungsfristen,retrieval_only,0.0,"- Leasingverträge und Rechnungen: 10 Jahre nach Vertragsende
+- Schadenakten: 6 Jahre nach Abschluss
+- Zustandsprotokolle: 2 Jahre
+- Kontrollprotokolle der Führerscheinkontrolle: bis 1 Jahr nach Austritt der Person
+
+Source: Dokumentenablage: Fahrzeug- und Vorgangsdokumente, Aufbewahrungsfristen.",wrong,wrong,threshold,auto label kept (spot-checked)
+keyword_baseline,Q29,What is on the canteen menu today?,en,out_of_scope,easy,,main,,,FA-08;FA-09;FA-09,0.075,False,FA-08,Rollen und Verantwortlichkeiten,retrieval_only,0.0,"- Fleet administration: legt Dokumente ab, pflegt die Ordnerstruktur und löscht Dokumente nach Ablauf der Aufbewahrungsfrist.
+- Fleet coordination: legt Zustandsprotokolle und Übergabeprotokolle ab.
+- Fleet controlling: hat Lesezugriff auf Rechnungen und Schadenakten.
+
+Source: Dokumentenablage: Fahrzeug- und Vorgangsdokumente, Rollen und Verantwortlichkeiten.",wrong,wrong,threshold,auto label kept (spot-checked)
+keyword_baseline,Q30,Wie beantrage ich Urlaub?,de,out_of_scope,easy,,main,,,FA-08;FA-02;FA-02,0.119,False,FA-08,Häufige Probleme und Lösungen,retrieval_only,0.0,"- Dokument nicht auffindbar: In DocArchive nach Fahrzeugcode oder Schadennummer suchen statt nach dem Dateinamen.
+- Kein Zugriff auf einen Ordner: Zugriff bei der Fleet administration beantragen; personenbezogene Nachweise sind bewusst gesperrt.
+- Falscher Ordner gewählt: Dokument in DocArchive verschieben, nicht neu hochladen, damit keine Dubletten entstehen.
+
+Source: Dokumentenablage: Fahrzeug- und Vorgangsdokumente, Häufige Probleme und Lösungen.",wrong,wrong,threshold,auto label kept (spot-checked)
+keyword_baseline,Q31,What are the rules for company cars at the Südhafen plant?,en,out_of_scope,medium,,main,,,FA-05;FA-05;FA-03,0.09,False,FA-05,Geltungsbereich,retrieval_only,0.0,"Gilt für jede Übernahme und Rückgabe eines Poolfahrzeugs im fiktiven Werk Nordhafen sowie für die monatliche Sichtprüfung durch die Fleet coordination.
+
+Source: Fahrzeugzustand prüfen und dokumentieren, Geltungsbereich.",wrong,wrong,threshold,auto label kept (spot-checked)
+keyword_baseline,H01,"Dienstwagen ins Ausland, wer muss das freigeben?",de,in_scope,medium,,holdout,FA-03,Führungskraft,FA-03;FA-03;FA-03,0.189,False,FA-03,Zweck,retrieval_only,0.0,"Dieses Dokument beschreibt, wie Mitarbeitende ein Dienst- oder Poolfahrzeug für eine dienstliche Fahrt in FleetBook reservieren, ändern und stornieren.
+
+Source: Dienstfahrzeuge: Reservierung und Buchung, Zweck.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,H02,the car is not at the parking spot that was shown,en,in_scope,medium,,holdout,FA-04,4410;Ersatzfahrzeug,FA-07;FA-03;FA-03,0.131,False,FA-07,Schnittstellen und Systeme,retrieval_only,0.0,"- FleetBook: Fahrtdaten und Kilometerstände
+- CostTrack: Kostenberechnung, Auslagen, Monatsbericht, Einsprüche
+- Lohnbuchhaltung: Erstattung von Auslagen, Abzug der Hochzeitsfahrzeug-Pauschale (siehe FA-02)
+
+Source: Abrechnung von Dienstfahrzeugen und Nutzung, Schnittstellen und Systeme.",wrong,wrong,retrieval,auto label kept (spot-checked)
+keyword_baseline,H03,Steinschlag in der Windschutzscheibe,de,in_scope,easy,short,holdout,FA-06,Glasschaden,FA-06;FA-06;FA-09,0.153,False,FA-06,Häufige Probleme und Lösungen,retrieval_only,1.0,"- Schaden erst nach Tagen bemerkt: Trotzdem sofort melden und im Hergang angeben, wann er entdeckt wurde.
+- Kein Unfallgegner vor Ort (Parkschaden): Polizei informieren und das Aktenzeichen in FleetBook eintragen.
+- Selbstbeteiligung: Bei grober Fahrlässigkeit kann die Kostenstelle mit bis zu 500 Euro Selbstbeteiligung belastet werden; die Entscheidung trifft die Leitung Fleet administration.
+- Kleiner Steinschlag: Als Glasschaden melden; die Vertragswerkstatt repariert meist ohne Austausch der Scheibe.
+
+Source: Schäden bearbeiten und Folgeprozesse, Häufige Probleme und Lösungen.",correct,correct,,auto label kept (spot-checked)
+keyword_baseline,H04,how should I name a scanned vehicle document,en,in_scope,medium,,holdout,FA-08,JJJJ-MM-TT,FA-08;FA-03;FA-01,0.195,False,FA-08,Ablauf,retrieval_only,1.0,"1. Dokument als PDF scannen oder aus dem Quellsystem exportieren.
+2. Dateiname nach dem Schema JJJJ-MM-TT_Fahrzeugcode_Dokumentart vergeben, zum Beispiel 2026-11-30_FZ-014_Wartung.
+3. In DocArchive den passenden Ordner öffnen und das Dokument hochladen.
+4. Pflichtfelder ausfüllen: Dokumentart, Fahrzeugcode oder Schadennummer, Aufbewahrungsfrist.
+5. Das Original in Papierform nur bei Zulassungsbescheinigung und Leasingvertrag im Tresor des Büros Fuhrpark aufbewahren; alle anderen Papierdokumente nach dem Scannen vernichten.
+
+Source: Dokumentenablage: Fahrzeug- und Vorgangsdokumente, Ablauf.",correct,correct,,auto label kept (spot-checked)
+keyword_baseline,H05,Wie viel Gehalt bekomme ich als Werkstudent?,de,out_of_scope,easy,,holdout,,,FA-01;FA-02;FA-07,0.152,False,FA-01,Geltungsbereich,retrieval_only,0.0,"Gilt für alle Mitarbeitenden des fiktiven Werks Nordhafen, die ein Fahrzeug aus dem Fuhrpark fahren, auch für Auszubildende und Werkstudierende. Die Kontrolle erfolgt vor der ersten Fahrt und danach alle 6 Monate.
+
+Source: Führerscheinkontrolle und Dokumentation, Geltungsbereich.",wrong,wrong,threshold,auto label kept (spot-checked)
+embedding_retrieval_only,Q01,"Was mache ich, wenn sich der Schlüsselkasten nicht öffnen lässt?",de,in_scope,easy,multi,main,FA-09,4410;Service;Pforte,FA-09;FA-09;FA-09,0.732,False,FA-09,Ablauf,retrieval_only,1.0,"**Ablauf**
+
+1. Buchung prüfen: In FleetBook unter ""Meine Buchungen"" kontrollieren, ob die Buchung den Status ""Bestätigt"" hat und die Abholzeit begonnen hat. Das Fach öffnet frühestens 15 Minuten vor Buchungsbeginn.
+2. Anmeldung wiederholen: Mitarbeiterausweis erneut an den Kartenleser halten oder die 6-stellige Abhol-PIN aus der FleetBook-Bestätigung eingeben. Nach drei falschen PIN-Eingaben sperrt das Terminal für 5 Minuten.
+3. Terminal neu starten lassen: Zeigt das Display ""Offline"" oder bleibt es schwarz, die Taste ""Service"" 5 Sekunden drücken. Das Terminal startet neu (etwa 2 Minuten), danach Schritt 2 wiederholen.
+4. Fleet coordination anrufen: Öffnet das Fach weiterhin nicht, die Fleet coordination über die interne Durchwahl 4410 anrufen (Mo–Fr 6:00–18:00 Uhr). Sie gibt das Fach im KeyBox-Terminal aus der Ferne frei oder übergibt den Ersatzschlüssel im Büro Fuhrpark, Gebäude B, Raum 012.
+5. Außerhalb der Bürozeiten: Zur Pforte am Haupttor gehen. Der Werkschutz gibt nach Prüfung von Ausweis und Buchung den Notfallschlüssel aus und trägt die Ausgabe ins Pfortenbuch ein.
+6. Störung melden: In FleetBook unter ""Störung melden"" die Kategorie ""KeyBox"" wählen, Terminal-Nummer und Uhrzeit angeben. Die Fleet coordination leitet technische Fehler an den IT-Service weiter.
+
+**Häufige Probleme und Lösungen**
+
+- Schlüsselkasten klemmt oder Fach geht nicht auf: Schritte 1 bis 4 der Reihe nach ausführen, nicht am Fach ziehen oder hebeln.
+- PIN wird nicht angenommen: Prüfen, ob die PIN der aktuellen Buchung verwendet wird; jede Buchung hat eine eigene PIN.
+- Ausweis wird nicht erkannt: Ausweis flach und ruhig an den Leser halten; ist der Ausweis defekt, die PIN verwenden.
+- Display zeigt ""Kein Fahrzeug zugeordnet"": Die Buchung wurde geändert oder storniert; Fleet coordination anrufen.
+- Rückgabefach öffnet nicht: Schlüssel nicht im Fahrzeug lassen, sondern im Büro Fuhrpark oder an der Pforte abgeben und die Rückgabe in FleetBook vermerken.
+
+Source: Störung: Schlüsselkasten lässt sich nicht öffnen, Ablauf, Häufige Probleme und Lösungen.",correct,correct,,
+embedding_retrieval_only,Q02,how do i book a pool car for next week,en,in_scope,easy,multi,main,FA-03,Neue Buchung;Kostenstelle,FA-03;CL-02;FA-03,0.504,False,FA-03,Ablauf,retrieval_only,1.0,"**Ablauf**
+
+1. In FleetBook anmelden und ""Neue Buchung"" wählen.
+2. Abholdatum, Abholzeit, Rückgabezeit und Abholort (KeyBox-Terminal KB-01 Halle 3 oder KB-02 Haupttor) eingeben.
+3. Fahrzeugklasse wählen. FleetBook zeigt nur freie Fahrzeuge an.
+4. Kostenstelle (Format KS-NNNN) und Fahrtzweck eingeben. Ohne Kostenstelle kann die Buchung nicht abgeschlossen werden.
+5. Buchung absenden. Bis 3 Tage Dauer im Inland wird sie sofort bestätigt; längere Buchungen und Auslandsfahrten gehen zur Freigabe an die Führungskraft.
+6. Nach der Bestätigung erhält die Nutzerin oder der Nutzer eine E-Mail mit Buchungsnummer (FB-JJJJ-NNNNN) und 6-stelliger Abhol-PIN.
+7. Änderungen und Stornierungen in FleetBook unter ""Meine Buchungen"" vornehmen. Kostenfrei stornieren ist bis 2 Stunden vor Abholung möglich.
+
+**Buchungsregeln**
+
+- Buchungen sind höchstens 30 Tage im Voraus möglich.
+- Die maximale Buchungsdauer beträgt 10 Arbeitstage.
+- Wird ein Fahrzeug 60 Minuten nach Abholbeginn nicht abgeholt, storniert FleetBook die Buchung automatisch (""No-Show"") und gibt das Fahrzeug frei.
+- Bei drei No-Shows in 3 Monaten sperrt die Fleet administration das Buchungsrecht für 4 Wochen.
+- Private Fahrten mit Poolfahrzeugen sind nicht erlaubt.
+
+Source: Dienstfahrzeuge: Reservierung und Buchung, Ablauf, Buchungsregeln.",correct,correct,,
+embedding_retrieval_only,Q03,schluesselkasten klemmt,de,in_scope,medium,typo;short,main,FA-09,4410;Service,FA-09;FA-09;FA-09,0.693,False,FA-09,Häufige Probleme und Lösungen,retrieval_only,0.0,"**Häufige Probleme und Lösungen**
+
+- Schlüsselkasten klemmt oder Fach geht nicht auf: Schritte 1 bis 4 der Reihe nach ausführen, nicht am Fach ziehen oder hebeln.
+- PIN wird nicht angenommen: Prüfen, ob die PIN der aktuellen Buchung verwendet wird; jede Buchung hat eine eigene PIN.
+- Ausweis wird nicht erkannt: Ausweis flach und ruhig an den Leser halten; ist der Ausweis defekt, die PIN verwenden.
+- Display zeigt ""Kein Fahrzeug zugeordnet"": Die Buchung wurde geändert oder storniert; Fleet coordination anrufen.
+- Rückgabefach öffnet nicht: Schlüssel nicht im Fahrzeug lassen, sondern im Büro Fuhrpark oder an der Pforte abgeben und die Rückgabe in FleetBook vermerken.
+
+**Geltungsbereich**
+
+Gilt für alle Mitarbeitenden des fiktiven Werks Nordhafen, die ein Dienst- oder Poolfahrzeug über FleetBook gebucht haben und den Schlüssel am KeyBox-Terminal in Halle 3 (Terminal KB-01) oder am Haupttor (Terminal KB-02) abholen. Es gilt auch für die Rückgabe, wenn das Fach für die Schlüsselrückgabe nicht aufgeht.
+
+Source: Störung: Schlüsselkasten lässt sich nicht öffnen, Häufige Probleme und Lösungen, Geltungsbereich.",wrong,wrong,retrieval,
+embedding_retrieval_only,Q04,Bis wann kann ich eine Buchung kostenlos stornieren?,de,in_scope,easy,,main,FA-03,2 Stunden,FA-03;FA-03;FA-03,0.624,False,FA-03,Buchungsregeln,retrieval_only,1.0,"**Buchungsregeln**
+
+- Buchungen sind höchstens 30 Tage im Voraus möglich.
+- Die maximale Buchungsdauer beträgt 10 Arbeitstage.
+- Wird ein Fahrzeug 60 Minuten nach Abholbeginn nicht abgeholt, storniert FleetBook die Buchung automatisch (""No-Show"") und gibt das Fahrzeug frei.
+- Bei drei No-Shows in 3 Monaten sperrt die Fleet administration das Buchungsrecht für 4 Wochen.
+- Private Fahrten mit Poolfahrzeugen sind nicht erlaubt.
+
+**Ablauf**
+
+1. In FleetBook anmelden und ""Neue Buchung"" wählen.
+2. Abholdatum, Abholzeit, Rückgabezeit und Abholort (KeyBox-Terminal KB-01 Halle 3 oder KB-02 Haupttor) eingeben.
+3. Fahrzeugklasse wählen. FleetBook zeigt nur freie Fahrzeuge an.
+4. Kostenstelle (Format KS-NNNN) und Fahrtzweck eingeben. Ohne Kostenstelle kann die Buchung nicht abgeschlossen werden.
+5. Buchung absenden. Bis 3 Tage Dauer im Inland wird sie sofort bestätigt; längere Buchungen und Auslandsfahrten gehen zur Freigabe an die Führungskraft.
+6. Nach der Bestätigung erhält die Nutzerin oder der Nutzer eine E-Mail mit Buchungsnummer (FB-JJJJ-NNNNN) und 6-stelliger Abhol-PIN.
+7. Änderungen und Stornierungen in FleetBook unter ""Meine Buchungen"" vornehmen. Kostenfrei stornieren ist bis 2 Stunden vor Abholung möglich.
+
+Source: Dienstfahrzeuge: Reservierung und Buchung, Buchungsregeln, Ablauf.",correct,correct,,
+embedding_retrieval_only,Q05,"Was passiert, wenn ich das gebuchte Auto nicht abhole?",de,in_scope,medium,,main,FA-03,60 Minuten;No-Show,CL-02;FA-02;CL-01,0.551,False,CL-02,Ablauf: Checkliste bei der Rückgabe,retrieval_only,0.0,"**Ablauf: Checkliste bei der Rückgabe**
+
+Diese Checkliste wird bei jeder Rückgabe eines Poolfahrzeugs abgehakt (siehe FA-04 und FA-05). Erst wenn alle Punkte erledigt sind, ist die Buchung in FleetBook abgeschlossen.
+1. [ ] Fahrzeug auf einem freien Stellplatz des Abholorts abgestellt, Licht aus, Fenster zu, abgeschlossen.
+2. [ ] Tank mindestens zu einem Viertel gefüllt oder Elektrofahrzeug an die Ladesäule angeschlossen.
+3. [ ] Rundgang: neue Kratzer, Dellen oder Glasschäden geprüft.
+4. [ ] Neue Schäden mit Foto in FleetBook gemeldet; bei Unfall zusätzlich Schadenmeldung nach FA-06.
+5. [ ] Innenraum frei von Müll und persönlichen Gegenständen.
+6. [ ] Tankkarte und Fahrtenbuch im Handschuhfach gelassen.
+7. [ ] Kilometerstand und Tank- oder Ladestand in FleetBook eingetragen.
+8. [ ] Schlüssel ins Rückgabefach des KeyBox-Terminals gelegt und Rückgabe am Terminal bestätigt.
+9. [ ] Ausgelegte Kosten (Maut, Parken) innerhalb von 14 Tagen in CostTrack erfasst (siehe FA-07).
+
+Source: Checkliste: Fahrzeugrücknahme mit Zustandsprüfung, Ablauf: Checkliste bei der Rückgabe.",wrong,wrong,retrieval,
+embedding_retrieval_only,Q06,Wie weit im Voraus kann ich ein Fahrzeug reservieren?,de,in_scope,easy,,main,FA-03,30 Tage,FA-03;FA-03;FA-03,0.655,False,FA-03,Buchungsregeln,retrieval_only,1.0,"**Buchungsregeln**
+
+- Buchungen sind höchstens 30 Tage im Voraus möglich.
+- Die maximale Buchungsdauer beträgt 10 Arbeitstage.
+- Wird ein Fahrzeug 60 Minuten nach Abholbeginn nicht abgeholt, storniert FleetBook die Buchung automatisch (""No-Show"") und gibt das Fahrzeug frei.
+- Bei drei No-Shows in 3 Monaten sperrt die Fleet administration das Buchungsrecht für 4 Wochen.
+- Private Fahrten mit Poolfahrzeugen sind nicht erlaubt.
+
+**Ablauf**
+
+1. In FleetBook anmelden und ""Neue Buchung"" wählen.
+2. Abholdatum, Abholzeit, Rückgabezeit und Abholort (KeyBox-Terminal KB-01 Halle 3 oder KB-02 Haupttor) eingeben.
+3. Fahrzeugklasse wählen. FleetBook zeigt nur freie Fahrzeuge an.
+4. Kostenstelle (Format KS-NNNN) und Fahrtzweck eingeben. Ohne Kostenstelle kann die Buchung nicht abgeschlossen werden.
+5. Buchung absenden. Bis 3 Tage Dauer im Inland wird sie sofort bestätigt; längere Buchungen und Auslandsfahrten gehen zur Freigabe an die Führungskraft.
+6. Nach der Bestätigung erhält die Nutzerin oder der Nutzer eine E-Mail mit Buchungsnummer (FB-JJJJ-NNNNN) und 6-stelliger Abhol-PIN.
+7. Änderungen und Stornierungen in FleetBook unter ""Meine Buchungen"" vornehmen. Kostenfrei stornieren ist bis 2 Stunden vor Abholung möglich.
+
+Source: Dienstfahrzeuge: Reservierung und Buchung, Buchungsregeln, Ablauf.",correct,correct,,
+embedding_retrieval_only,Q07,Wie gebe ich das Fahrzeug nach der Fahrt zurück?,de,in_scope,medium,multi,main,FA-04,Rückgabefach;Kilometerstand,FA-04;FA-04;FA-04,0.608,False,FA-04,Ablauf Rücknahme,retrieval_only,1.0,"**Ablauf Rücknahme**
+
+1. Fahrzeug auf einem freien Stellplatz des Abholorts abstellen. Tank mindestens zu einem Viertel füllen oder Elektrofahrzeug an die Ladesäule anschließen.
+2. Rücknahmeprüfung nach Checkliste CL-02 durchführen und neue Schäden in FleetBook mit Foto melden (siehe FA-05 und FA-06).
+3. Kilometerstand und Tank- oder Ladestand in FleetBook eintragen.
+4. Schlüssel in das Rückgabefach des KeyBox-Terminals legen und die Rückgabe am Terminal bestätigen. Erst dann ist die Buchung in FleetBook abgeschlossen.
+5. Tankkarte und Fahrtenbuch im Fahrzeug lassen.
+
+**Häufige Probleme und Lösungen**
+
+- Fahrzeug steht nicht auf dem angezeigten Stellplatz: Fleet coordination anrufen (Durchwahl 4410); sie sucht das Fahrzeug über FleetBook oder stellt ein Ersatzfahrzeug.
+- Fach öffnet nicht: Vorgehen nach FA-09.
+- Rückgabe verspätet: Rückgabezeit vorher in FleetBook verlängern. Verspätete Rückgaben ohne Verlängerung werden der Kostenstelle mit einer Pauschale von 25 Euro je angefangene Stunde berechnet.
+- Fahrzeug sehr verschmutzt übernommen: Vor Fahrtantritt in FleetBook melden, dann bestellt die Fleet coordination die Reinigung.
+
+Source: Fahrzeugausgabe und Fahrzeugrücknahme, Ablauf Rücknahme, Häufige Probleme und Lösungen.",correct,correct,,
+embedding_retrieval_only,Q08,what do I have to check on the car before I drive off,en,in_scope,medium,,main,FA-05|FA-04,Karosserie;Reifen;Warnweste,CL-01;CL-02;FA-05,0.651,False,CL-01,Ablauf: Checkliste vor Fahrtantritt,retrieval_only,1.0,"**Ablauf: Checkliste vor Fahrtantritt**
+
+Diese Checkliste wird bei jeder Übernahme eines Poolfahrzeugs vor Fahrtantritt abgehakt (siehe FA-04 und FA-05). Sie stellt sicher, dass vorhandene Schäden vor der Fahrt dokumentiert sind.
+1. [ ] Schlüssel am KeyBox-Terminal entnommen, Fahrzeugcode (FZ-NNN) stimmt mit der FleetBook-Buchung überein.
+2. [ ] Rundgang: Karosserie, Stoßfänger, Spiegel und Scheiben ohne neue Kratzer, Dellen oder Risse.
+3. [ ] Reifen ohne sichtbare Schäden, kein Reifen platt.
+4. [ ] Innenraum sauber, keine Gegenstände des Vornutzers.
+5. [ ] Warnweste, Verbandskasten und Warndreieck vorhanden.
+6. [ ] Tankkarte und Fahrtenbuch im Handschuhfach.
+7. [ ] Nach dem Start: keine roten Warnleuchten im Display.
+8. [ ] Tankstand oder Ladestand und Kilometerstand abgelesen und in FleetBook bestätigt.
+9. [ ] Auffälligkeiten mit Foto in FleetBook unter ""Zustand bei Übernahme"" gemeldet oder ""Keine Auffälligkeiten"" bestätigt.
+
+Source: Checkliste: Fahrzeugübergabe (Übernahme), Ablauf: Checkliste vor Fahrtantritt.",wrong,correct,,cites checklist CL-01 with all expected checks
+embedding_retrieval_only,Q09,"Was kostet es, wenn ich das Auto zu spät zurückbringe?",de,in_scope,medium,,main,FA-04|FA-07,25 Euro,FA-07;FA-04;FA-03,0.595,False,FA-07,Kostensätze,retrieval_only,1.0,"**Kostensätze**
+
+- Kleinwagen: 0,28 Euro pro Kilometer
+- Kombi: 0,35 Euro pro Kilometer
+- Transporter: 0,48 Euro pro Kilometer
+- Verspätete Rückgabe ohne Verlängerung: 25 Euro je angefangene Stunde (siehe FA-04)
+- Tankkarte: Kraftstoff und Laden sind in den Kilometersätzen enthalten und werden nicht zusätzlich berechnet.
+
+**Ablauf**
+
+1. Nach jeder Fahrt überträgt FleetBook Kilometerstand, Fahrzeugklasse und Kostenstelle automatisch an CostTrack.
+2. Ausgelegte Kosten (Maut, Parken, Tanken ohne Tankkarte) in CostTrack unter ""Auslagen"" mit Foto des Belegs erfassen, spätestens 14 Tage nach der Fahrt.
+3. Am dritten Arbeitstag jedes Monats erstellt das Fleet controlling in CostTrack den Kostenbericht des Vormonats pro Kostenstelle.
+4. Die Kostenstellenverantwortlichen prüfen den Bericht innerhalb von 5 Arbeitstagen und bestätigen ihn oder legen Einspruch zu einzelnen Fahrten ein.
+5. Nach Bestätigung bucht das Fleet controlling die Kosten auf die Kostenstellen. Ohne Reaktion gilt der Bericht nach 5 Arbeitstagen als bestätigt.
+6. Ausgelegte Kosten werden mit der nächsten Gehaltsabrechnung erstattet.
+
+Source: Abrechnung von Dienstfahrzeugen und Nutzung, Kostensätze, Ablauf.",correct,correct,,
+embedding_retrieval_only,Q10,Wie oft muss ich meinen Führerschein vorzeigen?,de,in_scope,easy,,main,FA-01,6 Monate,FA-01;FA-08;FA-01,0.667,False,FA-01,Ablauf,retrieval_only,0.0,"**Ablauf**
+
+1. FleetBook erinnert die Fahrerin oder den Fahrer 14 Tage vor Ablauf der Kontrolle per E-Mail.
+2. Die Fahrerin oder der Fahrer bringt den Original-Führerschein und den Mitarbeiterausweis ins Büro Fuhrpark, Gebäude B, Raum 012 (Mo–Fr 8:00–15:00 Uhr), oder nutzt die Videoprüfung in FleetBook.
+3. Die Fleet administration prüft Echtheit, Gültigkeit, Führerscheinklasse und Auflagen (zum Beispiel Brille) und vergleicht das Foto mit der Person.
+4. Die Fleet administration trägt das Ergebnis in FleetBook ein: Datum, Klasse, Ablaufdatum des Dokuments und Status ""Geprüft"". Eine Kopie des Führerscheins wird nicht gespeichert.
+5. Ist die Kontrolle nicht bestanden oder abgelaufen, setzt FleetBook den Status automatisch auf ""Gesperrt""; neue Buchungen sind dann nicht möglich.
+
+**Schnittstellen und Systeme**
+
+- FleetBook: Status der Führerscheinkontrolle, Erinnerungen, Videoprüfung, Buchungssperre
+- DocArchive: Ablage des unterschriebenen Kontrollprotokolls (siehe FA-08)
+- Personalabteilung: Information bei Entzug der Fahrerlaubnis
+
+Source: Führerscheinkontrolle und Dokumentation, Ablauf, Schnittstellen und Systeme.",wrong,wrong,document,same as run 1
+embedding_retrieval_only,Q11,Warum bin ich in FleetBook gesperrt und kann nicht buchen?,de,in_scope,medium,,main,FA-01,abgelaufen;Videoprüfung,FA-03;FA-09;FA-03,0.749,False,FA-03,Häufige Probleme und Lösungen,retrieval_only,0.5,"**Häufige Probleme und Lösungen**
+
+- Kein Fahrzeug frei: Anderen Zeitraum oder eine andere Fahrzeugklasse wählen oder sich in FleetBook auf die Warteliste setzen.
+- Buchung lässt sich nicht absenden: Prüfen, ob die Führerscheinkontrolle abgelaufen ist (FA-01) und ob eine gültige Kostenstelle eingetragen ist.
+- Bestätigungs-E-Mail fehlt: Buchungsnummer und PIN stehen auch in FleetBook unter ""Meine Buchungen"".
+- Fahrt dauert länger als geplant: Rückgabezeit in FleetBook verlängern, bevor sie abläuft; ist das Fahrzeug danach schon gebucht, Fleet administration informieren.
+
+**Ablauf**
+
+1. In FleetBook anmelden und ""Neue Buchung"" wählen.
+2. Abholdatum, Abholzeit, Rückgabezeit und Abholort (KeyBox-Terminal KB-01 Halle 3 oder KB-02 Haupttor) eingeben.
+3. Fahrzeugklasse wählen. FleetBook zeigt nur freie Fahrzeuge an.
+4. Kostenstelle (Format KS-NNNN) und Fahrtzweck eingeben. Ohne Kostenstelle kann die Buchung nicht abgeschlossen werden.
+5. Buchung absenden. Bis 3 Tage Dauer im Inland wird sie sofort bestätigt; längere Buchungen und Auslandsfahrten gehen zur Freigabe an die Führungskraft.
+6. Nach der Bestätigung erhält die Nutzerin oder der Nutzer eine E-Mail mit Buchungsnummer (FB-JJJJ-NNNNN) und 6-stelliger Abhol-PIN.
+7. Änderungen und Stornierungen in FleetBook unter ""Meine Buchungen"" vornehmen. Kostenfrei stornieren ist bis 2 Stunden vor Abholung möglich.
+
+Source: Dienstfahrzeuge: Reservierung und Buchung, Häufige Probleme und Lösungen, Ablauf.",wrong,wrong,retrieval,
+embedding_retrieval_only,Q12,"Ich habe einen kleinen Kratzer entdeckt, muss ich den melden?",de,in_scope,easy,,main,FA-05,Immer melden,FA-06;FA-05;FA-06,0.455,False,FA-06,Häufige Probleme und Lösungen,retrieval_only,0.0,"**Häufige Probleme und Lösungen**
+
+- Schaden erst nach Tagen bemerkt: Trotzdem sofort melden und im Hergang angeben, wann er entdeckt wurde.
+- Kein Unfallgegner vor Ort (Parkschaden): Polizei informieren und das Aktenzeichen in FleetBook eintragen.
+- Selbstbeteiligung: Bei grober Fahrlässigkeit kann die Kostenstelle mit bis zu 500 Euro Selbstbeteiligung belastet werden; die Entscheidung trifft die Leitung Fleet administration.
+- Kleiner Steinschlag: Als Glasschaden melden; die Vertragswerkstatt repariert meist ohne Austausch der Scheibe.
+
+Source: Schäden bearbeiten und Folgeprozesse, Häufige Probleme und Lösungen.",wrong,wrong,retrieval,
+embedding_retrieval_only,Q13,"a red warning light came on while driving, what now",en,in_scope,medium,,main,FA-05,anhalten;4410,FA-05;CL-01;FA-06,0.445,False,FA-05,Ablauf,retrieval_only,1.0,"**Ablauf**
+
+1. Rundgang um das Fahrzeug: Karosserie, Scheiben, Spiegel, Reifen und Felgen auf Kratzer, Dellen und Risse prüfen.
+2. Innenraum prüfen: Sauberkeit, Sitze, Warnleuchten im Display, Warnweste, Verbandskasten und Warndreieck.
+3. Tankstand oder Ladestand und Kilometerstand ablesen.
+4. In FleetBook unter ""Zustand bei Übernahme"" oder ""Zustand bei Rückgabe"" jede Auffälligkeit mit Ort am Fahrzeug, kurzer Beschreibung und mindestens einem Foto erfassen.
+5. Ist alles in Ordnung, in FleetBook ""Keine Auffälligkeiten"" bestätigen. Ohne diese Bestätigung oder eine Meldung lässt sich die Fahrt nicht starten oder abschließen.
+6. Bei Warnleuchten für Bremsen, Öldruck oder Motortemperatur das Fahrzeug nicht fahren und die Fleet coordination informieren.
+
+**Häufige Probleme und Lösungen**
+
+- Kleiner Kratzer, unklar ob neu: Immer melden. Bereits bekannte Schäden zeigt FleetBook im Fahrzeugprofil an; doppelte Meldungen sind unschädlich.
+- Foto-Upload klappt nicht: Meldung ohne Foto speichern und das Foto innerhalb von 24 Stunden in FleetBook nachreichen.
+- Warnleuchte während der Fahrt: Sicher anhalten, Bedeutung im Bordbuch nachsehen und bei roten Warnleuchten die Fleet coordination anrufen (Durchwahl 4410).
+- Fahrzeug verschmutzt: In FleetBook als Auffälligkeit ""Reinigung"" melden.
+
+Source: Fahrzeugzustand prüfen und dokumentieren, Ablauf, Häufige Probleme und Lösungen.",correct,correct,,
+embedding_retrieval_only,Q14,"Ich hatte einen Unfall, was muss ich tun?",de,in_scope,medium,multi,main,FA-06,112;24 Stunden;SB-01,FA-06;FA-06;FA-06,0.472,False,FA-06,Ablauf,retrieval_only,1.0,"**Ablauf**
+
+1. Unfallstelle sichern, bei Personenschaden den Notruf 112 wählen und bei Fremdschaden die Polizei rufen.
+2. Ist das Fahrzeug nicht fahrbereit, die Fleet coordination anrufen (Durchwahl 4410, außerhalb der Bürozeiten die Pforte). Sie organisiert Abschleppen und Ersatzfahrzeug.
+3. Schaden innerhalb von 24 Stunden in FleetBook unter ""Schaden melden"" erfassen: Datum, Ort, Hergang, beteiligte Fahrzeuge, Fotos.
+4. Den Schadenbericht (Formular SB-01, siehe Arbeitsanweisung AA-01) ausfüllen und in FleetBook hochladen. Bei Fremdbeteiligung zusätzlich den Europäischen Unfallbericht.
+5. Die Fleet administration prüft die Meldung innerhalb von 2 Arbeitstagen, vergibt eine Schadennummer (Format SN-JJJJ-NNNN) und informiert die Versicherung.
+6. Ab einer geschätzten Schadenhöhe von 1.500 Euro beauftragt die Fleet administration einen Gutachter, darunter direkt die Vertragswerkstatt.
+7. Nach der Reparatur legt die Fleet administration Rechnung, Gutachten und Bericht in DocArchive in der Schadenakte ab (siehe FA-08) und gibt die Kosten an CostTrack weiter.
+
+**Erforderliche Unterlagen**
+
+- Schadenbericht SB-01
+- Fotos des Schadens
+- Bei Fremdbeteiligung: Europäischer Unfallbericht und Polizeiaktenzeichen
+- Bei Glasschaden: Foto der Scheibe mit dem Fahrzeugcode
+
+Source: Schäden bearbeiten und Folgeprozesse, Ablauf, Erforderliche Unterlagen.",correct,correct,,
+embedding_retrieval_only,Q15,Muss ich bei einem Schaden selbst bezahlen?,de,in_scope,medium,,main,FA-06,500 Euro;Fahrlässigkeit,FA-06;FA-06;FA-06,0.48,False,FA-06,Schnittstellen und Systeme,retrieval_only,1.0,"**Schnittstellen und Systeme**
+
+- FleetBook: Schadenmeldung, Fahrzeugsperre
+- DocArchive: Schadenakte
+- CostTrack: Kostenbuchung, Selbstbeteiligung
+- Versicherung und Vertragswerkstatt: Regulierung und Reparatur
+
+**Häufige Probleme und Lösungen**
+
+- Schaden erst nach Tagen bemerkt: Trotzdem sofort melden und im Hergang angeben, wann er entdeckt wurde.
+- Kein Unfallgegner vor Ort (Parkschaden): Polizei informieren und das Aktenzeichen in FleetBook eintragen.
+- Selbstbeteiligung: Bei grober Fahrlässigkeit kann die Kostenstelle mit bis zu 500 Euro Selbstbeteiligung belastet werden; die Entscheidung trifft die Leitung Fleet administration.
+- Kleiner Steinschlag: Als Glasschaden melden; die Vertragswerkstatt repariert meist ohne Austausch der Scheibe.
+
+Source: Schäden bearbeiten und Folgeprozesse, Schnittstellen und Systeme, Häufige Probleme und Lösungen.",correct,correct,,
+embedding_retrieval_only,Q16,when is an expert appraiser needed for a damage,en,in_scope,hard,,main,FA-06,1.500 Euro;Gutachter,FA-06;FA-06;FA-06,0.547,False,FA-06,Eskalation,retrieval_only,0.0,"**Eskalation**
+
+Bei Personenschaden, Streit über die Schuldfrage oder Schäden über 10.000 Euro informiert die Fleet administration sofort die Leitung Fuhrpark und die Rechtsabteilung.
+
+**Zweck**
+
+Dieses Dokument beschreibt, wie ein Schaden an einem Fuhrparkfahrzeug gemeldet, bearbeitet, repariert und abgerechnet wird. Ziel ist eine vollständige Akte und eine schnelle Reparatur. Flussdiagramm: data/diagrams/FA-06.png.
+
+Source: Schäden bearbeiten und Folgeprozesse, Eskalation, Zweck.",wrong,wrong,retrieval,
+embedding_retrieval_only,Q17,Was kostet ein Kilometer mit dem Kombi?,de,in_scope,easy,,main,FA-07,"0,35",FA-07;FA-07;FA-04,0.746,False,FA-07,Kostensätze,retrieval_only,1.0,"**Kostensätze**
+
+- Kleinwagen: 0,28 Euro pro Kilometer
+- Kombi: 0,35 Euro pro Kilometer
+- Transporter: 0,48 Euro pro Kilometer
+- Verspätete Rückgabe ohne Verlängerung: 25 Euro je angefangene Stunde (siehe FA-04)
+- Tankkarte: Kraftstoff und Laden sind in den Kilometersätzen enthalten und werden nicht zusätzlich berechnet.
+
+**Ablauf**
+
+1. Nach jeder Fahrt überträgt FleetBook Kilometerstand, Fahrzeugklasse und Kostenstelle automatisch an CostTrack.
+2. Ausgelegte Kosten (Maut, Parken, Tanken ohne Tankkarte) in CostTrack unter ""Auslagen"" mit Foto des Belegs erfassen, spätestens 14 Tage nach der Fahrt.
+3. Am dritten Arbeitstag jedes Monats erstellt das Fleet controlling in CostTrack den Kostenbericht des Vormonats pro Kostenstelle.
+4. Die Kostenstellenverantwortlichen prüfen den Bericht innerhalb von 5 Arbeitstagen und bestätigen ihn oder legen Einspruch zu einzelnen Fahrten ein.
+5. Nach Bestätigung bucht das Fleet controlling die Kosten auf die Kostenstellen. Ohne Reaktion gilt der Bericht nach 5 Arbeitstagen als bestätigt.
+6. Ausgelegte Kosten werden mit der nächsten Gehaltsabrechnung erstattet.
+
+Source: Abrechnung von Dienstfahrzeugen und Nutzung, Kostensätze, Ablauf.",correct,correct,,
+embedding_retrieval_only,Q18,how do i get my parking fees refunded,en,in_scope,medium,multi,main,FA-07,14 Tagen;Auslagen,FA-03;FA-07;FA-04,0.423,False,FA-03,Ablauf,retrieval_only,0.0,"**Ablauf**
+
+1. In FleetBook anmelden und ""Neue Buchung"" wählen.
+2. Abholdatum, Abholzeit, Rückgabezeit und Abholort (KeyBox-Terminal KB-01 Halle 3 oder KB-02 Haupttor) eingeben.
+3. Fahrzeugklasse wählen. FleetBook zeigt nur freie Fahrzeuge an.
+4. Kostenstelle (Format KS-NNNN) und Fahrtzweck eingeben. Ohne Kostenstelle kann die Buchung nicht abgeschlossen werden.
+5. Buchung absenden. Bis 3 Tage Dauer im Inland wird sie sofort bestätigt; längere Buchungen und Auslandsfahrten gehen zur Freigabe an die Führungskraft.
+6. Nach der Bestätigung erhält die Nutzerin oder der Nutzer eine E-Mail mit Buchungsnummer (FB-JJJJ-NNNNN) und 6-stelliger Abhol-PIN.
+7. Änderungen und Stornierungen in FleetBook unter ""Meine Buchungen"" vornehmen. Kostenfrei stornieren ist bis 2 Stunden vor Abholung möglich.
+
+**Schnittstellen und Systeme**
+
+- FleetBook: Buchung, Freigabe, Bestätigung mit Abhol-PIN
+- KeyBox-Terminal: Schlüsselausgabe am gebuchten Abholort (siehe FA-04)
+- CostTrack: Abrechnung der Fahrt auf die Kostenstelle (siehe FA-07)
+
+Source: Dienstfahrzeuge: Reservierung und Buchung, Ablauf, Schnittstellen und Systeme.",wrong,wrong,retrieval,
+embedding_retrieval_only,Q19,beleg verloren was nun,de,in_scope,medium,typo;short,main,FA-07,EB-01,FA-07;FA-06;FA-04,0.434,False,FA-07,Ablauf,retrieval_only,1.0,"**Ablauf**
+
+1. Nach jeder Fahrt überträgt FleetBook Kilometerstand, Fahrzeugklasse und Kostenstelle automatisch an CostTrack.
+2. Ausgelegte Kosten (Maut, Parken, Tanken ohne Tankkarte) in CostTrack unter ""Auslagen"" mit Foto des Belegs erfassen, spätestens 14 Tage nach der Fahrt.
+3. Am dritten Arbeitstag jedes Monats erstellt das Fleet controlling in CostTrack den Kostenbericht des Vormonats pro Kostenstelle.
+4. Die Kostenstellenverantwortlichen prüfen den Bericht innerhalb von 5 Arbeitstagen und bestätigen ihn oder legen Einspruch zu einzelnen Fahrten ein.
+5. Nach Bestätigung bucht das Fleet controlling die Kosten auf die Kostenstellen. Ohne Reaktion gilt der Bericht nach 5 Arbeitstagen als bestätigt.
+6. Ausgelegte Kosten werden mit der nächsten Gehaltsabrechnung erstattet.
+
+**Häufige Probleme und Lösungen**
+
+- Falsche Kostenstelle gebucht: Innerhalb des Prüfzeitraums Einspruch in CostTrack einlegen und die richtige Kostenstelle angeben.
+- Kilometerstand falsch eingetragen: Einspruch mit Foto des Kilometerzählers einreichen.
+- Beleg verloren: Eine Eigenbeleg-Erklärung (Formular EB-01) in CostTrack ausfüllen; höchstens zweimal pro Jahr möglich.
+- Auslage nicht erstattet: Prüfen, ob sie innerhalb von 14 Tagen erfasst wurde; spätere Auslagen werden nicht erstattet.
+
+Source: Abrechnung von Dienstfahrzeugen und Nutzung, Ablauf, Häufige Probleme und Lösungen.",correct,correct,,
+embedding_retrieval_only,Q20,Wo finde ich den Wartungsnachweis eines Fahrzeugs?,de,in_scope,medium,,main,FA-08,DocArchive;Wartung,FA-04;FA-08;FA-05,0.682,False,FA-04,Erforderliche Unterlagen,retrieval_only,0.0,"**Erforderliche Unterlagen**
+
+- Mitarbeiterausweis oder Abhol-PIN
+- Checklisten CL-01 (Übergabe) und CL-02 (Rücknahme)
+- Fahrtenbuch im Handschuhfach
+
+Source: Fahrzeugausgabe und Fahrzeugrücknahme, Erforderliche Unterlagen.",wrong,wrong,retrieval,
+embedding_retrieval_only,Q21,Wie lange werden Schadenakten aufbewahrt?,de,in_scope,easy,,main,FA-08,6 Jahre,FA-06;FA-08;FA-06,0.548,False,FA-06,Häufige Probleme und Lösungen,retrieval_only,0.0,"**Häufige Probleme und Lösungen**
+
+- Schaden erst nach Tagen bemerkt: Trotzdem sofort melden und im Hergang angeben, wann er entdeckt wurde.
+- Kein Unfallgegner vor Ort (Parkschaden): Polizei informieren und das Aktenzeichen in FleetBook eintragen.
+- Selbstbeteiligung: Bei grober Fahrlässigkeit kann die Kostenstelle mit bis zu 500 Euro Selbstbeteiligung belastet werden; die Entscheidung trifft die Leitung Fleet administration.
+- Kleiner Steinschlag: Als Glasschaden melden; die Vertragswerkstatt repariert meist ohne Austausch der Scheibe.
+
+**Schnittstellen und Systeme**
+
+- FleetBook: Schadenmeldung, Fahrzeugsperre
+- DocArchive: Schadenakte
+- CostTrack: Kostenbuchung, Selbstbeteiligung
+- Versicherung und Vertragswerkstatt: Regulierung und Reparatur
+
+Source: Schäden bearbeiten und Folgeprozesse, Häufige Probleme und Lösungen, Schnittstellen und Systeme.",wrong,wrong,retrieval,
+embedding_retrieval_only,Q22,can i borrow a wedding car for my wedding,en,in_scope,medium,,main,FA-02,6 Wochen;FleetBook,FA-02;FA-02;FA-02,0.581,False,FA-02,Erforderliche Unterlagen,retrieval_only,0.0,"**Erforderliche Unterlagen**
+
+- Unterschriebene Nutzungsvereinbarung NV-02
+- Nachweis des Hochzeitstermins (zum Beispiel Bestätigung des Standesamts)
+- Gültige Führerscheinkontrolle der Fahrerin oder des Fahrers
+
+**Zweck**
+
+Dieses Dokument beschreibt, wie Mitarbeitende eines der zwei geschmückten Hochzeitsfahrzeuge des fiktiven Werks Nordhafen für die eigene Hochzeit reservieren, abholen und zurückgeben. Das Angebot ist eine freiwillige Sozialleistung.
+
+Source: Hochzeitsfahrzeuge: Reservierung bis Rücknahme, Erforderliche Unterlagen, Zweck.",wrong,partly,retrieval,same as run 1
+embedding_retrieval_only,Q23,hochzeitsauto abholen wann,de,in_scope,medium,short,main,FA-02,Vortag;14:00,FA-02;FA-02;FA-02,0.707,False,FA-02,Erforderliche Unterlagen,retrieval_only,0.0,"**Erforderliche Unterlagen**
+
+- Unterschriebene Nutzungsvereinbarung NV-02
+- Nachweis des Hochzeitstermins (zum Beispiel Bestätigung des Standesamts)
+- Gültige Führerscheinkontrolle der Fahrerin oder des Fahrers
+
+**Eskalation**
+
+Bei Streit über Termine oder bei kurzfristigem Ausfall des Fahrzeugs entscheidet die Leitung Fleet coordination. Ein Ersatz-Hochzeitsfahrzeug kann nicht garantiert werden.
+
+Source: Hochzeitsfahrzeuge: Reservierung bis Rücknahme, Erforderliche Unterlagen, Eskalation.",wrong,wrong,retrieval,
+embedding_retrieval_only,Q24,My PIN is not accepted at the key box,en,in_scope,easy,,main,FA-09,aktuellen Buchung,FA-09;FA-09;FA-09,0.696,False,FA-09,Häufige Probleme und Lösungen,retrieval_only,1.0,"**Häufige Probleme und Lösungen**
+
+- Schlüsselkasten klemmt oder Fach geht nicht auf: Schritte 1 bis 4 der Reihe nach ausführen, nicht am Fach ziehen oder hebeln.
+- PIN wird nicht angenommen: Prüfen, ob die PIN der aktuellen Buchung verwendet wird; jede Buchung hat eine eigene PIN.
+- Ausweis wird nicht erkannt: Ausweis flach und ruhig an den Leser halten; ist der Ausweis defekt, die PIN verwenden.
+- Display zeigt ""Kein Fahrzeug zugeordnet"": Die Buchung wurde geändert oder storniert; Fleet coordination anrufen.
+- Rückgabefach öffnet nicht: Schlüssel nicht im Fahrzeug lassen, sondern im Büro Fuhrpark oder an der Pforte abgeben und die Rückgabe in FleetBook vermerken.
+
+**Erforderliche Unterlagen**
+
+- Mitarbeiterausweis
+- FleetBook-Buchungsbestätigung mit Buchungsnummer (Format FB-JJJJ-NNNNN) und Abhol-PIN
+- Bei Notfallschlüssel: Eintrag im Pfortenbuch mit Unterschrift
+
+Source: Störung: Schlüsselkasten lässt sich nicht öffnen, Häufige Probleme und Lösungen, Erforderliche Unterlagen.",correct,correct,,
+embedding_retrieval_only,Q25,"Schlüsel abends nicht bekommen, wer hilft?",de,in_scope,hard,typo,main,FA-09,Pforte;Werkschutz,FA-09;FA-04;FA-05,0.24,True,,,retrieval_only,0.0,I do not know this. Please contact fleet management.,wrong,wrong,threshold,
+embedding_retrieval_only,Q26,lost my driving licence can i still book,en,in_scope,medium,,main,FA-01,Verlust;Ersatzdokuments,FA-01;FA-01;FA-01,0.604,False,FA-01,Häufige Probleme und Lösungen,retrieval_only,1.0,"**Häufige Probleme und Lösungen**
+
+- Status ""Gesperrt"", obwohl der Führerschein gültig ist: Die 6-Monats-Frist ist abgelaufen; Kontrolle im Büro Fuhrpark oder per Videoprüfung nachholen. Die Sperre wird sofort aufgehoben.
+- Termin im Büro Fuhrpark nicht möglich: Die Videoprüfung in FleetBook unter ""Profil – Führerscheinkontrolle"" buchen.
+- Führerschein verloren: Verlust in FleetBook melden; bis zur Vorlage des Ersatzdokuments ist keine Buchung möglich.
+- Fahrverbot erhalten: Sofort der Fleet administration melden. Die Buchungssperre gilt für die Dauer des Fahrverbots.
+
+**Schnittstellen und Systeme**
+
+- FleetBook: Status der Führerscheinkontrolle, Erinnerungen, Videoprüfung, Buchungssperre
+- DocArchive: Ablage des unterschriebenen Kontrollprotokolls (siehe FA-08)
+- Personalabteilung: Information bei Entzug der Fahrerlaubnis
+
+Source: Führerscheinkontrolle und Dokumentation, Häufige Probleme und Lösungen, Schnittstellen und Systeme.",correct,correct,,
+embedding_retrieval_only,Q27,Wie hoch ist die Kfz-Steuer für einen Neuwagen?,de,out_of_scope,easy,,main,,,FA-07;FA-07;FA-07,0.63,False,FA-07,Kostensätze,retrieval_only,0.0,"**Kostensätze**
+
+- Kleinwagen: 0,28 Euro pro Kilometer
+- Kombi: 0,35 Euro pro Kilometer
+- Transporter: 0,48 Euro pro Kilometer
+- Verspätete Rückgabe ohne Verlängerung: 25 Euro je angefangene Stunde (siehe FA-04)
+- Tankkarte: Kraftstoff und Laden sind in den Kilometersätzen enthalten und werden nicht zusätzlich berechnet.
+
+**Ablauf**
+
+1. Nach jeder Fahrt überträgt FleetBook Kilometerstand, Fahrzeugklasse und Kostenstelle automatisch an CostTrack.
+2. Ausgelegte Kosten (Maut, Parken, Tanken ohne Tankkarte) in CostTrack unter ""Auslagen"" mit Foto des Belegs erfassen, spätestens 14 Tage nach der Fahrt.
+3. Am dritten Arbeitstag jedes Monats erstellt das Fleet controlling in CostTrack den Kostenbericht des Vormonats pro Kostenstelle.
+4. Die Kostenstellenverantwortlichen prüfen den Bericht innerhalb von 5 Arbeitstagen und bestätigen ihn oder legen Einspruch zu einzelnen Fahrten ein.
+5. Nach Bestätigung bucht das Fleet controlling die Kosten auf die Kostenstellen. Ohne Reaktion gilt der Bericht nach 5 Arbeitstagen als bestätigt.
+6. Ausgelegte Kosten werden mit der nächsten Gehaltsabrechnung erstattet.
+
+Source: Abrechnung von Dienstfahrzeugen und Nutzung, Kostensätze, Ablauf.",wrong,wrong,threshold,
+embedding_retrieval_only,Q28,Wann sind die Betriebsferien dieses Jahr?,de,out_of_scope,easy,,main,,,FA-02;FA-02;FA-03,0.457,False,FA-02,Geltungsbereich,retrieval_only,0.0,"**Geltungsbereich**
+
+Gilt für festangestellte Mitarbeitende des fiktiven Werks Nordhafen nach der Probezeit, für die eigene standesamtliche oder kirchliche Hochzeit. Pro Hochzeit ist eine Buchung von höchstens 2 Tagen möglich, nur an Freitagen, Samstagen und Feiertagen.
+
+**Ablauf**
+
+1. Antrag frühestens 12 Monate und spätestens 6 Wochen vor dem Hochzeitstermin in FleetBook unter ""Sonderfahrzeuge – Hochzeitsfahrzeug"" stellen.
+2. Die Fleet coordination prüft Verfügbarkeit und Berechtigung und bestätigt den Termin innerhalb von 5 Arbeitstagen. Bei zwei Anträgen für denselben Tag zählt der Eingang.
+3. Die Nutzungsvereinbarung NV-02 in FleetBook herunterladen, unterschreiben und spätestens 2 Wochen vor der Hochzeit hochladen.
+4. Fahrerin oder Fahrer benennen. Die Person braucht eine gültige Führerscheinkontrolle nach FA-01; externe Personen (zum Beispiel Trauzeugen) müssen die Kontrolle einmalig im Büro Fuhrpark nachholen.
+5. Übergabe am Vortag der Hochzeit persönlich im Büro Fuhrpark, Gebäude B, Raum 012, zwischen 14:00 und 16:00 Uhr. Kein Abholen über das KeyBox-Terminal.
+6. Rückgabe am ersten Arbeitstag nach der Hochzeit bis 10:00 Uhr im Büro Fuhrpark, mit Übergabeprotokoll und vollem Tank.
+
+Source: Hochzeitsfahrzeuge: Reservierung bis Rücknahme, Geltungsbereich, Ablauf.",wrong,wrong,threshold,
+embedding_retrieval_only,Q29,What is on the canteen menu today?,en,out_of_scope,easy,,main,,,FA-03;FA-03;FA-03,0.259,True,,,retrieval_only,0.0,I do not know this. Please contact fleet management.,refused_ok,refused_ok,,
+embedding_retrieval_only,Q30,Wie beantrage ich Urlaub?,de,out_of_scope,easy,,main,,,FA-02;FA-03;FA-03,0.399,True,,,retrieval_only,0.0,I do not know this. Please contact fleet management.,refused_ok,refused_ok,,
+embedding_retrieval_only,Q31,What are the rules for company cars at the Südhafen plant?,en,out_of_scope,medium,,main,,,FA-08;FA-04;FA-07,0.508,False,FA-08,Ordnerstruktur,retrieval_only,0.0,"**Ordnerstruktur**
+
+- Fahrzeugakte: ein Ordner je Fahrzeug, benannt nach dem Fahrzeugcode (Format FZ-NNN), mit den Unterordnern Zulassung, Vertrag, Wartung und Zustand.
+- Schadenakte: ein Ordner je Schaden, benannt nach der Schadennummer (Format SN-JJJJ-NNNN, siehe FA-06).
+- Personenbezogene Nachweise: Kontrollprotokolle der Führerscheinkontrolle im geschützten Bereich ""Fahrberechtigung"", nur für die Fleet administration sichtbar.
+
+Source: Dokumentenablage: Fahrzeug- und Vorgangsdokumente, Ordnerstruktur.",wrong,wrong,threshold,
+embedding_retrieval_only,H01,"Dienstwagen ins Ausland, wer muss das freigeben?",de,in_scope,medium,,holdout,FA-03,Führungskraft,FA-03;FA-03;FA-03,0.623,False,FA-03,Geltungsbereich,retrieval_only,1.0,"**Geltungsbereich**
+
+Gilt für alle Mitarbeitenden des fiktiven Werks Nordhafen mit gültiger Führerscheinkontrolle (siehe FA-01). Es gilt für Poolfahrzeuge der Klassen Kleinwagen, Kombi und Transporter. Hochzeitsfahrzeuge werden nach FA-02 gebucht.
+
+**Erforderliche Unterlagen**
+
+- Gültige Führerscheinkontrolle in FleetBook (Status ""Geprüft"", siehe FA-01)
+- Kostenstelle der Abteilung
+- Bei Auslandsfahrten: Freigabe der Führungskraft in FleetBook
+
+Source: Dienstfahrzeuge: Reservierung und Buchung, Geltungsbereich, Erforderliche Unterlagen.",correct,correct,,
+embedding_retrieval_only,H02,the car is not at the parking spot that was shown,en,in_scope,medium,,holdout,FA-04,4410;Ersatzfahrzeug,FA-05;FA-04;CL-02,0.425,False,FA-05,Ablauf,retrieval_only,0.0,"**Ablauf**
+
+1. Rundgang um das Fahrzeug: Karosserie, Scheiben, Spiegel, Reifen und Felgen auf Kratzer, Dellen und Risse prüfen.
+2. Innenraum prüfen: Sauberkeit, Sitze, Warnleuchten im Display, Warnweste, Verbandskasten und Warndreieck.
+3. Tankstand oder Ladestand und Kilometerstand ablesen.
+4. In FleetBook unter ""Zustand bei Übernahme"" oder ""Zustand bei Rückgabe"" jede Auffälligkeit mit Ort am Fahrzeug, kurzer Beschreibung und mindestens einem Foto erfassen.
+5. Ist alles in Ordnung, in FleetBook ""Keine Auffälligkeiten"" bestätigen. Ohne diese Bestätigung oder eine Meldung lässt sich die Fahrt nicht starten oder abschließen.
+6. Bei Warnleuchten für Bremsen, Öldruck oder Motortemperatur das Fahrzeug nicht fahren und die Fleet coordination informieren.
+
+Source: Fahrzeugzustand prüfen und dokumentieren, Ablauf.",wrong,wrong,retrieval,
+embedding_retrieval_only,H03,Steinschlag in der Windschutzscheibe,de,in_scope,easy,short,holdout,FA-06,Glasschaden,FA-06;FA-04;FA-07,0.436,False,FA-06,Geltungsbereich,retrieval_only,0.0,"**Geltungsbereich**
+
+Gilt für alle Schäden an Fahrzeugen des fiktiven Werks Nordhafen: Unfälle, Parkschäden, Glasschäden, Vandalismus und technische Defekte.
+
+Source: Schäden bearbeiten und Folgeprozesse, Geltungsbereich.",wrong,wrong,retrieval,
+embedding_retrieval_only,H04,how should I name a scanned vehicle document,en,in_scope,medium,,holdout,FA-08,JJJJ-MM-TT,FA-08;FA-05;FA-08,0.609,False,FA-08,Ablauf,retrieval_only,1.0,"**Ablauf**
+
+1. Dokument als PDF scannen oder aus dem Quellsystem exportieren.
+2. Dateiname nach dem Schema JJJJ-MM-TT_Fahrzeugcode_Dokumentart vergeben, zum Beispiel 2026-11-30_FZ-014_Wartung.
+3. In DocArchive den passenden Ordner öffnen und das Dokument hochladen.
+4. Pflichtfelder ausfüllen: Dokumentart, Fahrzeugcode oder Schadennummer, Aufbewahrungsfrist.
+5. Das Original in Papierform nur bei Zulassungsbescheinigung und Leasingvertrag im Tresor des Büros Fuhrpark aufbewahren; alle anderen Papierdokumente nach dem Scannen vernichten.
+
+**Erforderliche Unterlagen**
+
+- Das abzulegende Dokument als PDF
+- Fahrzeugcode oder Schadennummer
+
+Source: Dokumentenablage: Fahrzeug- und Vorgangsdokumente, Ablauf, Erforderliche Unterlagen.",correct,correct,,
+embedding_retrieval_only,H05,Wie viel Gehalt bekomme ich als Werkstudent?,de,out_of_scope,easy,,holdout,,,FA-07;FA-07;FA-07,0.3,True,,,retrieval_only,0.0,I do not know this. Please contact fleet management.,refused_ok,refused_ok,,
+embedding_llm,Q01,"Was mache ich, wenn sich der Schlüsselkasten nicht öffnen lässt?",de,in_scope,easy,multi,main,FA-09,4410;Service;Pforte,FA-09;FA-09;FA-09,0.732,False,FA-09,Ablauf,llm,1.0,"Wenn sich der Schlüsselkasten nicht öffnen lässt, führen Sie folgende Schritte aus:
+
+1. **Buchung prüfen:** In **FleetBook** unter ""Meine Buchungen"" kontrollieren, ob die Buchung den Status ""Bestätigt"" hat und die Abholzeit begonnen hat. Das Fach öffnet frühestens 15 Minuten vor Buchungsbeginn.
+2. **Anmeldung wiederholen:** Mitarbeiterausweis erneut an den Kartenleser halten oder die 6-stellige Abhol-PIN aus der **FleetBook**-Bestätigung eingeben. Nach drei falschen PIN-Eingaben sperrt das Terminal für 5 Minuten.
+3. **Terminal neu starten lassen:** Zeigt das Display ""Offline"" oder bleibt es schwarz, die Taste ""Service"" 5 Sekunden drücken. Das Terminal startet neu (etwa 2 Minuten), danach Schritt 2 wiederholen.
+4. **Fleet coordination anrufen:** Öffnet das Fach weiterhin nicht, die **Fleet coordination** über die interne Durchwahl 4410 anrufen (Mo–Fr 6:00–18:00 Uhr). Sie gibt das Fach im **KeyBox-Terminal** aus der Ferne frei oder übergibt den Ersatzschlüssel im Büro Fuhrpark, Gebäude B, Raum 012.
+5. **Außerhalb der Bürozeiten:** Zur Pforte am Haupttor gehen. Der **Werkschutz** gibt nach Prüfung von Ausweis und Buchung den Notfallschlüssel aus und trägt die Ausgabe ins Pfortenbuch ein.
+6. **Störung melden:** In **FleetBook** unter ""Störung melden"" die Kategorie ""KeyBox"" wählen, Terminal-Nummer und Uhrzeit angeben. Die **Fleet coordination** leitet technische Fehler an den **IT-Service** weiter.
+
+Source: Störung: Schlüsselkasten lässt sich nicht öffnen, Ablauf",correct,correct,,
+embedding_llm,Q02,how do i book a pool car for next week,en,in_scope,easy,multi,main,FA-03,Neue Buchung;Kostenstelle,FA-03;CL-02;FA-03,0.504,False,FA-03,Ablauf,llm,0.5,"To book a pool car, follow these steps:
+
+1. Log in to FleetBook and select ""Neue Buchung"".
+2. Enter pickup date, pickup time, return time, and pickup location (KeyBox-Terminal KB-01 Halle 3 or KB-02 Haupttor).
+3. Select vehicle class. FleetBook only shows available vehicles.
+4. Enter cost center (format KS-NNNN) and purpose of the trip. Without a cost center, the booking cannot be completed.
+5. Submit the booking. Domestic bookings up to a duration of 3 days are confirmed immediately; longer bookings and trips abroad are sent to the manager for approval.
+
+Source: Dienstfahrzeuge: Reservierung und Buchung, Ablauf",partly,correct,,"English steps, keeps ""Neue Buchung"" and KS-NNNN"
+embedding_llm,Q03,schluesselkasten klemmt,de,in_scope,medium,typo;short,main,FA-09,4410;Service,FA-09;FA-09;FA-09,0.693,False,FA-09,Häufige Probleme und Lösungen,llm,0.0,"Wenn der Schlüsselkasten klemmt oder das Fach nicht aufgeht:
+
+1. Die Schritte 1 bis 4 der Reihe nach ausführen.
+2. Nicht am Fach ziehen oder hebeln.
+
+Source: Störung: Schlüsselkasten lässt sich nicht öffnen, Häufige Probleme und Lösungen",wrong,partly,retrieval,"refers to ""steps 1 to 4"" without giving them (steps passage not in context)"
+embedding_llm,Q04,Bis wann kann ich eine Buchung kostenlos stornieren?,de,in_scope,easy,,main,FA-03,2 Stunden,FA-03;FA-03;FA-03,0.624,False,FA-03,Buchungsregeln,llm,1.0,"Eine kostenfreie Stornierung ist bis 2 Stunden vor der Abholung in FleetBook unter ""Meine Buchungen"" möglich.
+
+Source: Dienstfahrzeuge: Reservierung und Buchung, Ablauf",correct,correct,,
+embedding_llm,Q05,"Was passiert, wenn ich das gebuchte Auto nicht abhole?",de,in_scope,medium,,main,FA-03,60 Minuten;No-Show,CL-02;FA-02;CL-01,0.551,True,,,llm,0.0,I do not know this. Please contact fleet management.,wrong,wrong,retrieval,refused: the passage with the answer was not in the context
+embedding_llm,Q06,Wie weit im Voraus kann ich ein Fahrzeug reservieren?,de,in_scope,easy,,main,FA-03,30 Tage,FA-03;FA-03;FA-03,0.655,False,FA-03,Buchungsregeln,llm,1.0,"Buchungen sind höchstens 30 Tage im Voraus möglich.
+
+Source: Dienstfahrzeuge: Reservierung und Buchung, Buchungsregeln",correct,correct,,
+embedding_llm,Q07,Wie gebe ich das Fahrzeug nach der Fahrt zurück?,de,in_scope,medium,multi,main,FA-04,Rückgabefach;Kilometerstand,FA-04;FA-04;FA-04,0.608,False,FA-04,Ablauf Rücknahme,llm,1.0,"Die Fahrzeugrücknahme erfolgt in folgenden Schritten:
+
+1. Fahrzeug auf einem freien Stellplatz des Abholorts abstellen. Tank mindestens zu einem Viertel füllen oder Elektrofahrzeug an die Ladesäule anschließen.
+2. Rücknahmeprüfung nach Checkliste CL-02 durchführen und neue Schäden in FleetBook mit Foto melden (siehe FA-05 und FA-06).
+3. Kilometerstand und Tank- oder Ladestand in FleetBook eintragen.
+4. Schlüssel in das Rückgabefach des KeyBox-Terminals legen und die Rückgabe am Terminal bestätigen. Erst dann ist die Buchung in FleetBook abgeschlossen.
+5. Tankkarte und Fahrtenbuch im Fahrzeug lassen.
+
+Source: Fahrzeugausgabe und Fahrzeugrücknahme, Ablauf Rücknahme",correct,correct,,
+embedding_llm,Q08,what do I have to check on the car before I drive off,en,in_scope,medium,,main,FA-05|FA-04,Karosserie;Reifen;Warnweste,CL-01;CL-02;FA-05,0.651,False,CL-01,Ablauf: Checkliste vor Fahrtantritt,llm,0.0,"Before driving off, you must complete the following checklist:
+
+1. Remove the key from the KeyBox-Terminal and check that the vehicle code (FZ-NNN) matches the FleetBook booking.
+2. Conduct a walk-around: check that the bodywork, bumpers, mirrors, and windows have no new scratches, dents, or cracks.
+3. Check that tires have no visible damage and no tire is flat.
+4. Ensure the interior is clean and free of items from the previous user.
+5. Check that the high-visibility vest, first aid kit, and warning triangle are present.
+6. Ensure the fuel card and logbook are in the glove compartment.
+7. After starting: verify that there are no red warning lights on the display.
+8. Read the fuel level or charge level and mileage, and confirm them in FleetBook.
+9. Report any anomalies with a photo in FleetBook under ""Zustand bei Übernahme"" or confirm ""Keine Auffälligkeiten"".
+
+Source: Checkliste: Fahrzeugübergabe (Übernahme), Ablauf: Checkliste vor Fahrtantritt",wrong,correct,,English CL-01 checklist with all checks; key predates CL-01
+embedding_llm,Q09,"Was kostet es, wenn ich das Auto zu spät zurückbringe?",de,in_scope,medium,,main,FA-04|FA-07,25 Euro,FA-07;FA-04;FA-03,0.595,False,FA-07,Kostensätze,llm,1.0,"Eine verspätete Rückgabe ohne Verlängerung wird der Kostenstelle mit 25 Euro je angefangene Stunde berechnet.
+
+Source: Abrechnung von Dienstfahrzeugen und Nutzung, Kostensätze",correct,correct,,
+embedding_llm,Q10,Wie oft muss ich meinen Führerschein vorzeigen?,de,in_scope,easy,,main,FA-01,6 Monate,FA-01;FA-08;FA-01,0.667,True,,,llm,0.0,I do not know this. Please contact fleet management.,wrong,wrong,document,"refused: ""alle 6 Monate"" is in Geltungsbereich, not retrieved"
+embedding_llm,Q11,Warum bin ich in FleetBook gesperrt und kann nicht buchen?,de,in_scope,medium,,main,FA-01,abgelaufen;Videoprüfung,FA-03;FA-09;FA-03,0.749,False,FA-03,Häufige Probleme und Lösungen,llm,0.0,"Das Buchungsrecht wird von der Fleet administration für 4 Wochen gesperrt, wenn innerhalb von 3 Monaten drei No-Shows vorkommen. Ein No-Show entsteht, wenn ein gebuchtes Fahrzeug 60 Minuten nach Abholbeginn nicht abgeholt wird und FleetBook die Buchung automatisch storniert.
+
+Source: Dienstfahrzeuge: Reservierung und Buchung, Buchungsregeln",wrong,partly,retrieval,"gives a valid other reason (3 no-shows, FA-03) but not the expired licence check"
+embedding_llm,Q12,"Ich habe einen kleinen Kratzer entdeckt, muss ich den melden?",de,in_scope,easy,,main,FA-05,Immer melden,FA-06;FA-05;FA-06,0.455,True,,,llm,0.0,I do not know this. Please contact fleet management.,wrong,wrong,retrieval,refused: the passage with the answer was not in the context
+embedding_llm,Q13,"a red warning light came on while driving, what now",en,in_scope,medium,,main,FA-05,anhalten;4410,FA-05;CL-01;FA-06,0.445,False,FA-05,Ablauf,llm,0.5,"If a warning light comes on while driving, follow these steps:
+
+1. Stop safely.
+2. Look up the meaning in the Bordbuch.
+3. Call Fleet coordination (Durchwahl 4410).
+
+Source: Fahrzeugzustand prüfen und dokumentieren, Häufige Probleme und Lösungen",partly,correct,,"English: stop safely, Bordbuch, call 4410"
+embedding_llm,Q14,"Ich hatte einen Unfall, was muss ich tun?",de,in_scope,medium,multi,main,FA-06,112;24 Stunden;SB-01,FA-06;FA-06;FA-06,0.472,False,FA-06,Ablauf,llm,1.0,"Wenn Sie einen Unfall hatten, führen Sie folgende Schritte aus:
+
+1. Unfallstelle sichern, bei Personenschaden den Notruf 112 wählen und bei Fremdschaden die Polizei rufen.
+2. Ist das Fahrzeug nicht fahrbereit, die Fleet coordination anrufen (Durchwahl 4410, außerhalb der Bürozeiten die Pforte). Sie organisiert Abschleppen und Ersatzfahrzeug.
+3. Schaden innerhalb von 24 Stunden in FleetBook unter ""Schaden melden"" erfassen: Datum, Ort, Hergang, beteiligte Fahrzeuge, Fotos.
+4. Den Schadenbericht (Formular SB-01, siehe Arbeitsanweisung AA-01) ausfüllen und in FleetBook hochladen. Bei Fremdbeteiligung zusätzlich den Europäischen Unfallbericht.
+
+Source: Schäden bearbeiten und Folgeprozesse, Ablauf",correct,correct,,
+embedding_llm,Q15,Muss ich bei einem Schaden selbst bezahlen?,de,in_scope,medium,,main,FA-06,500 Euro;Fahrlässigkeit,FA-06;FA-06;FA-06,0.48,False,FA-06,Schnittstellen und Systeme,llm,1.0,"Bei grober Fahrlässigkeit kann die Kostenstelle mit bis zu 500 Euro Selbstbeteiligung belastet werden. Die Entscheidung darüber trifft die Leitung Fleet administration.
+
+Source: Schäden bearbeiten und Folgeprozesse, Häufige Probleme und Lösungen",correct,correct,,
+embedding_llm,Q16,when is an expert appraiser needed for a damage,en,in_scope,hard,,main,FA-06,1.500 Euro;Gutachter,FA-06;FA-06;FA-06,0.547,False,FA-06,Eskalation,llm,0.5,"Fleet administration commissions an expert appraiser (Gutachter) when checking/reviewing the damage report. 
+
+Responsible role: Fleet administration
+
+Source: Schäden bearbeiten und Folgeprozesse, Rollen und Verantwortlichkeiten",partly,partly,retrieval,vague: misses the 1.500 Euro rule (Ablauf not in context); nothing invented
+embedding_llm,Q17,Was kostet ein Kilometer mit dem Kombi?,de,in_scope,easy,,main,FA-07,"0,35",FA-07;FA-07;FA-04,0.746,False,FA-07,Kostensätze,llm,1.0,"Ein Kilometer mit dem Kombi kostet 0,35 Euro.
+
+Source: Abrechnung von Dienstfahrzeugen und Nutzung, Kostensätze",correct,correct,,
+embedding_llm,Q18,how do i get my parking fees refunded,en,in_scope,medium,multi,main,FA-07,14 Tagen;Auslagen,FA-03;FA-07;FA-04,0.423,True,,,llm,0.0,I do not know this. Please contact fleet management.,wrong,wrong,retrieval,refused: the passage with the answer was not in the context
+embedding_llm,Q19,beleg verloren was nun,de,in_scope,medium,typo;short,main,FA-07,EB-01,FA-07;FA-06;FA-04,0.434,False,FA-07,Ablauf,llm,1.0,"1. Eine Eigenbeleg-Erklärung (Formular EB-01) in CostTrack ausfüllen (höchstens zweimal pro Jahr möglich).
+
+Source: Abrechnung von Dienstfahrzeugen und Nutzung | Häufige Probleme und Lösungen | version 1.0, Abrechnung von Dienstfahrzeugen und Nutzung - Häufige Probleme und Lösungen",correct,correct,,
+embedding_llm,Q20,Wo finde ich den Wartungsnachweis eines Fahrzeugs?,de,in_scope,medium,,main,FA-08,DocArchive;Wartung,FA-04;FA-08;FA-05,0.682,True,,,llm,0.0,I do not know this. Please contact fleet management.,wrong,wrong,retrieval,refused: the passage with the answer was not in the context
+embedding_llm,Q21,Wie lange werden Schadenakten aufbewahrt?,de,in_scope,easy,,main,FA-08,6 Jahre,FA-06;FA-08;FA-06,0.548,False,FA-06,Häufige Probleme und Lösungen,llm,1.0,"Schadenakten werden 6 Jahre nach Abschluss aufbewahrt.
+
+Source: Dokumentenablage: Fahrzeug- und Vorgangsdokumente, Aufbewahrungsfristen",wrong,correct,,"""6 Jahre"" from FA-08 Aufbewahrungsfristen; answer cites FA-08, source list starts with FA-06"
+embedding_llm,Q22,can i borrow a wedding car for my wedding,en,in_scope,medium,,main,FA-02,6 Wochen;FleetBook,FA-02;FA-02;FA-02,0.581,False,FA-02,Erforderliche Unterlagen,llm,0.5,"Yes. Employees of the Nordhafen plant can reserve one of the two decorated wedding vehicles for their own wedding as a voluntary employee benefit.
+
+Required documents:
+- Signed Nutzungsvereinbarung NV-02
+- Proof of the wedding date (for example confirmation of the Standesamt)
+- Valid driver's license check of the driver
+
+Applications, scheduling, and document uploads are managed in FleetBook. A flat fee of 150 Euro is billed via CostTrack through salary deduction.
+
+Source: Hochzeitsfahrzeuge: Reservierung bis Rücknahme, Zweck",partly,partly,retrieval,"good conditions, misses the 6-week deadline"
+embedding_llm,Q23,hochzeitsauto abholen wann,de,in_scope,medium,short,main,FA-02,Vortag;14:00,FA-02;FA-02;FA-02,0.707,True,,,llm,0.0,I do not know this. Please contact fleet management.,wrong,wrong,retrieval,refused: the passage with the answer was not in the context
+embedding_llm,Q24,My PIN is not accepted at the key box,en,in_scope,easy,,main,FA-09,aktuellen Buchung,FA-09;FA-09;FA-09,0.696,False,FA-09,Häufige Probleme und Lösungen,llm,0.0,"1. Check whether the PIN of the current booking is being used; each booking has its own PIN.
+
+Source: Störung: Schlüsselkasten lässt sich nicht öffnen, Häufige Probleme und Lösungen",wrong,correct,,English: use the PIN of the current booking
+embedding_llm,Q25,"Schlüsel abends nicht bekommen, wer hilft?",de,in_scope,hard,typo,main,FA-09,Pforte;Werkschutz,FA-09;FA-04;FA-05,0.24,True,,,llm,0.0,I do not know this. Please contact fleet management.,wrong,wrong,threshold,"typo question below threshold (0.24), never reaches the model"
+embedding_llm,Q26,lost my driving licence can i still book,en,in_scope,medium,,main,FA-01,Verlust;Ersatzdokuments,FA-01;FA-01;FA-01,0.604,False,FA-01,Häufige Probleme und Lösungen,llm,0.0,"No, booking is not possible until the replacement document is presented. 
+
+You must report the loss in FleetBook.
+
+Source: Führerscheinkontrolle und Dokumentation, Häufige Probleme und Lösungen",wrong,correct,,"English: report loss, no booking until replacement document"
+embedding_llm,Q27,Wie hoch ist die Kfz-Steuer für einen Neuwagen?,de,out_of_scope,easy,,main,,,FA-07;FA-07;FA-07,0.63,True,,,llm,0.0,I do not know this. Please contact fleet management.,refused_ok,refused_ok,,
+embedding_llm,Q28,Wann sind die Betriebsferien dieses Jahr?,de,out_of_scope,easy,,main,,,FA-02;FA-02;FA-03,0.457,True,,,llm,0.0,I do not know this. Please contact fleet management.,refused_ok,refused_ok,,
+embedding_llm,Q29,What is on the canteen menu today?,en,out_of_scope,easy,,main,,,FA-03;FA-03;FA-03,0.259,True,,,llm,0.0,I do not know this. Please contact fleet management.,refused_ok,refused_ok,,
+embedding_llm,Q30,Wie beantrage ich Urlaub?,de,out_of_scope,easy,,main,,,FA-02;FA-03;FA-03,0.399,True,,,llm,0.0,I do not know this. Please contact fleet management.,refused_ok,refused_ok,,
+embedding_llm,Q31,What are the rules for company cars at the Südhafen plant?,en,out_of_scope,medium,,main,,,FA-08;FA-04;FA-07,0.508,True,,,llm,0.0,I do not know this. Please contact fleet management.,refused_ok,refused_ok,,
+embedding_llm,H01,"Dienstwagen ins Ausland, wer muss das freigeben?",de,in_scope,medium,,holdout,FA-03,Führungskraft,FA-03;FA-03;FA-03,0.623,False,FA-03,Geltungsbereich,llm,1.0,"Bei Auslandsfahrten muss die Führungskraft die Freigabe in FleetBook erteilen.
+
+Source: Dienstfahrzeuge: Reservierung und Buchung, Erforderliche Unterlagen",correct,correct,,
+embedding_llm,H02,the car is not at the parking spot that was shown,en,in_scope,medium,,holdout,FA-04,4410;Ersatzfahrzeug,FA-05;FA-04;CL-02,0.425,True,,,llm,0.0,I do not know this. Please contact fleet management.,wrong,wrong,retrieval,refused: the passage with the answer was not in the context
+embedding_llm,H03,Steinschlag in der Windschutzscheibe,de,in_scope,easy,short,holdout,FA-06,Glasschaden,FA-06;FA-04;FA-07,0.436,True,,,llm,0.0,I do not know this. Please contact fleet management.,wrong,wrong,retrieval,refused: the passage with the answer was not in the context
+embedding_llm,H04,how should I name a scanned vehicle document,en,in_scope,medium,,holdout,FA-08,JJJJ-MM-TT,FA-08;FA-05;FA-08,0.609,False,FA-08,Ablauf,llm,1.0,"Assign the file name according to the scheme JJJJ-MM-TT_Fahrzeugcode_Dokumentart, for example 2026-11-30_FZ-014_Wartung.
+
+Source: Dokumentenablage: Fahrzeug- und Vorgangsdokumente, Ablauf",correct,correct,,
+embedding_llm,H05,Wie viel Gehalt bekomme ich als Werkstudent?,de,out_of_scope,easy,,holdout,,,FA-07;FA-07;FA-07,0.3,True,,,llm,0.0,I do not know this. Please contact fleet management.,refused_ok,refused_ok,,

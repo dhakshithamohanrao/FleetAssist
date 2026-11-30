@@ -127,3 +127,26 @@ Fixed: Q02 (book a pool car) and H04 (name a scanned document). No answer got wo
 Still wrong: Q18 (parking fees: the wrong *document* is found, so the rule cannot help), fact
 questions whose fact sits in another section (Q10, Q21), and the threshold group.
 Tests: 34 passed (new: which questions count as "how do I", and the pool-car answer shows the steps).
+
+## Run 6 - language-model mode with Gemini (2026-11-30)
+- The available key was a Google AI Studio (Gemini) key, so `src/generation/llm_client.py` got a
+  second provider (REST API, key in `GEMINI_API_KEY`, `generation.provider: gemini`). Anthropic
+  stays available. `scripts/check_key.py` checks either key for free without printing it.
+- Model choice: `gemini-3.5-flash-lite` answered English questions in German at first; after an
+  explicit language rule it translated, but invented the code `CC-NNNN` for `KS-NNNN`. Switched to
+  `gemini-3.5-flash`, which keeps names and codes. Prompt now says: answer in the question's
+  language, keep system names, button labels, form codes and numbers as written.
+- 36 questions, 7 s apart (free quota), ~7 minutes, about 36 requests. Every Gemini answer was
+  read and labelled by hand (the keyword rule undercounts translated English answers).
+
+| Variant | Correct | Correct or partly | Source right | OOS refused | In-scope refused |
+|---|---|---|---|---|---|
+| keyword baseline | 23% | 30% | 73% | 0/6 | 0/30 |
+| retrieval-only (run 5 rules) | 53% | 57% | 72% | 3/6 | 1/30 |
+| **Gemini** | **57%** | **70%** | **86%** | **6/6** | 9/30 |
+
+- Targets now met: source accuracy (86% vs 85%), safe refusal (6/6), no invented steps.
+  Not met: answer quality 70% vs 80%.
+- Gemini misses: 11 retrieval (7 refusals because the right passage was not in the four given,
+  4 partly), 1 document (Q10), 1 threshold (Q25 typo, never reaches the model).
+- Next: more passages for the model (top 8), then rerun.

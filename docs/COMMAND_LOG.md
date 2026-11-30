@@ -76,3 +76,11 @@ Or in VS Code: Ctrl+Shift+P -> "Tasks: Run Task" -> "FleetAssist: run everything
 .venv\Scripts\python pipelines\run_eval.py --name run5 --split all
 ```
 Result: correct 47% -> 53%, correct or partly 50% -> 57%; see NOTES.md (Run 5).
+
+## Run 6 - Gemini language-model mode
+```powershell
+(Get-Content .env) -replace '^ANTHROPIC_API_KEY=', 'GEMINI_API_KEY=' | Set-Content .env -Encoding ascii   # run by the user
+python scripts/check_key.py                                      # ACCEPTED (free check)
+.venv\Scripts\python pipelines\run_eval.py --name run6_gemini --split all   # ~7 min, 36 Gemini calls
+```
+Result: Gemini 57% correct, 70% correct or partly, 86% source right, 6/6 off-topic refused; see NOTES.md (Run 6).

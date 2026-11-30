@@ -3,7 +3,7 @@
 **A fleet-support chatbot that answers only from approved process documents, shows its source,
 says "I do not know" when it is unsure, and is scored on a fixed set of test questions.**
 
-Python · Streamlit · sentence-transformers · scikit-learn · Anthropic API (optional) · pytest
+Python · Streamlit · sentence-transformers · scikit-learn · Gemini or Anthropic API (optional) · pytest
 
 > **Data honesty.** FleetAssist is a learning and portfolio project on a **fictional** plant,
 > "Werk Nordhafen". Every document, role, code and system name (FleetBook, KeyBox-Terminal,
@@ -105,13 +105,21 @@ In VS Code: Ctrl+Shift+P → **Tasks: Run Task** → **FleetAssist: run everythi
 
 macOS / Linux: use `python3.12 -m venv .venv` and `source .venv/bin/activate`; the rest is the same.
 
-### Optional: language-model answers
-Copy `.env.example` to `.env` and put your own Anthropic API key after `ANTHROPIC_API_KEY=`.
+### Optional: language-model answers (Gemini, free quota)
+1. Create a key at **aistudio.google.com → Get API key**.
+2. `Copy-Item .env.example .env`, then `code .env` and paste the key after `GEMINI_API_KEY=`. Save.
+3. Check it (free, never prints the key): `python scripts/check_key.py` → `ACCEPTED`.
+
 `.env` is git-ignored; never commit it. With a key, the sidebar switch "Language model answers"
-turns on and answers are written by `claude-opus-5-5` from the retrieved passages under strict
-rules (answer only from the context, refuse otherwise, cite the source). Without a key, the app
-quotes the best matching passages (retrieval-only mode). All results below are retrieval-only,
-because the project was built and scored without a key.
+turns on and answers are written by `gemini-3.5-flash` from the retrieved passages under strict
+rules (answer only from the context, refuse otherwise, answer in the question's language, keep
+system names and codes as written, cite the source). Without a key, the app quotes the best
+matching passages (retrieval-only mode). The free Gemini tier may use requests to improve
+Google's models; that is acceptable here only because every document is fictional.
+
+The blueprint names the Anthropic API; that still works: set `generation.provider: anthropic` in
+`config/config.yaml` and put a key from console.anthropic.com (starts with `sk-ant-`) after
+`ANTHROPIC_API_KEY=`. The scored runs below used Gemini, the key the author had available.
 
 ### Troubleshooting
 | Problem | Fix |
@@ -141,7 +149,23 @@ first, then reviewed by hand; notes in the `review_note` column of each run CSV)
 | run3 | added 2 checklists + 1 work instruction | 42% | 46% | 68% | 1/5 | 1/26 |
 | run4 | merged their too-short sections | 50% | 54% | 72% | 1/5 | 1/26 |
 | final | threshold 0.35 → 0.41, 36 questions incl. holdout | 47% | 50% | 72% | 3/6 | 1/30 |
-| **run5** | **steps first: "how do I…" questions show the *Ablauf* (steps) section of the best document first** | **53%** | **57%** | 72% | 3/6 | 1/30 |
+| run5 | steps first: "how do I…" questions show the *Ablauf* (steps) section of the best document first | 53% | 57% | 72% | 3/6 | 1/30 |
+
+**Language-model mode** (run 6, same 36 questions, same retrieval as run 5, hand-reviewed):
+
+| Variant | Correct | Correct or partly | Source right | Out-of-scope refused | In-scope refused |
+|---|---|---|---|---|---|
+| keyword baseline (TF-IDF), quotes | 23% | 30% | 73% | 0/6 | 0/30 |
+| embedding search, quotes (retrieval-only) | 53% | 57% | 72% | 3/6 | 1/30 |
+| **embedding search + Gemini (`gemini-3.5-flash`)** | **57%** | **70%** | **86%** | **6/6** | 9/30 |
+
+Gemini refuses every off-topic question (Kfz-Steuer, holidays, canteen, salary, other plants),
+answers English questions in English while keeping FleetBook, "Neue Buchung" and form codes
+as written, and no reviewed answer contains an invented step. Its weakness is the other
+direction: **9 real questions were refused**, and in 7 of them the passage with the answer was
+simply not among the four passages it was given (a retrieval miss, not a model error).
+`gemini-3.5-flash-lite` was tried first and rejected: when translating it turned the form code
+`KS-NNNN` into an invented `CC-NNNN`.
 
 **Embedding search vs. keyword baseline (TF-IDF)**, run 5: top-3 hit rate 93% vs 93% (a tie;
 in run 4 TF-IDF was even ahead, 96% vs 92%), correct answers 53% vs 23%. So embedding search does
@@ -158,12 +182,12 @@ In-scope questions score 0.42-0.75, out-of-scope 0.26-0.63, so no single thresho
 questions are correct in run 5 (1 of 4 in the final run). They were seen once in the final run,
 so they are no longer fully unseen; the steps-first rule was written without looking at them.
 
-Against the blueprint targets: answer quality 57% correct-or-partly (target 80%, **not met**),
-source accuracy 72% (target 85%, **not met**), safe refusal 3/6 (target 4/5, **not met**),
-reliability (empty / long / unknown input give a message, not a crash: **met**),
-reproducibility (one command each for index and scores: **met**). These are retrieval-only
-numbers; the language-model mode is designed to close the section and refusal gaps and is the
-next thing to score.
+Against the blueprint targets (best variant, Gemini): answer quality 70% correct-or-partly
+(target 80%, **not met**), source accuracy 86% (target 85%, **met**), safe refusal 6/6
+(target 4/5, **met**), no invented steps in the reviewed answers (**met**), reliability (empty /
+long / unknown input give a message, not a crash: **met**), reproducibility (one command each
+for index and scores: **met**). Next step for answer quality: give the model more passages
+(top 8 instead of 4) so fewer real questions are refused for lack of context.
 
 Full run history and reasoning: [NOTES.md](NOTES.md). Every command used: [docs/COMMAND_LOG.md](docs/COMMAND_LOG.md).
 
@@ -209,7 +233,7 @@ FleetAssist/
 ├── docs/                   screenshots/, COMMAND_LOG.md
 ├── NOTES.md                phase-by-phase log, run history, decisions
 ├── requirements.txt        packages; requirements-lock.txt = exact versions
-└── .env.example            ANTHROPIC_API_KEY= (copy to .env, never commit .env)
+└── .env.example            GEMINI_API_KEY= / ANTHROPIC_API_KEY= (copy to .env, never commit .env)
 ```
 
 ## Limitations and next steps
