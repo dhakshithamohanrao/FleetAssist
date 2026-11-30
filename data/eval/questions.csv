@@ -1,0 +1,37 @@
+id,question,language,expected_doc,expected_keywords,type,difficulty,tags,split
+Q01,"Was mache ich, wenn sich der Schlüsselkasten nicht öffnen lässt?",de,FA-09,4410;Service;Pforte,in_scope,easy,multi,main
+Q02,how do i book a pool car for next week,en,FA-03,Neue Buchung;Kostenstelle,in_scope,easy,multi,main
+Q03,schluesselkasten klemmt,de,FA-09,4410;Service,in_scope,medium,typo;short,main
+Q04,Bis wann kann ich eine Buchung kostenlos stornieren?,de,FA-03,2 Stunden,in_scope,easy,,main
+Q05,"Was passiert, wenn ich das gebuchte Auto nicht abhole?",de,FA-03,60 Minuten;No-Show,in_scope,medium,,main
+Q06,Wie weit im Voraus kann ich ein Fahrzeug reservieren?,de,FA-03,30 Tage,in_scope,easy,,main
+Q07,Wie gebe ich das Fahrzeug nach der Fahrt zurück?,de,FA-04,Rückgabefach;Kilometerstand,in_scope,medium,multi,main
+Q08,what do I have to check on the car before I drive off,en,FA-05|FA-04,Karosserie;Reifen;Warnweste,in_scope,medium,,main
+Q09,"Was kostet es, wenn ich das Auto zu spät zurückbringe?",de,FA-04|FA-07,25 Euro,in_scope,medium,,main
+Q10,Wie oft muss ich meinen Führerschein vorzeigen?,de,FA-01,6 Monate,in_scope,easy,,main
+Q11,Warum bin ich in FleetBook gesperrt und kann nicht buchen?,de,FA-01,abgelaufen;Videoprüfung,in_scope,medium,,main
+Q12,"Ich habe einen kleinen Kratzer entdeckt, muss ich den melden?",de,FA-05,Immer melden,in_scope,easy,,main
+Q13,"a red warning light came on while driving, what now",en,FA-05,anhalten;4410,in_scope,medium,,main
+Q14,"Ich hatte einen Unfall, was muss ich tun?",de,FA-06,112;24 Stunden;SB-01,in_scope,medium,multi,main
+Q15,Muss ich bei einem Schaden selbst bezahlen?,de,FA-06,500 Euro;Fahrlässigkeit,in_scope,medium,,main
+Q16,when is an expert appraiser needed for a damage,en,FA-06,1.500 Euro;Gutachter,in_scope,hard,,main
+Q17,Was kostet ein Kilometer mit dem Kombi?,de,FA-07,"0,35",in_scope,easy,,main
+Q18,how do i get my parking fees refunded,en,FA-07,14 Tagen;Auslagen,in_scope,medium,multi,main
+Q19,beleg verloren was nun,de,FA-07,EB-01,in_scope,medium,typo;short,main
+Q20,Wo finde ich den Wartungsnachweis eines Fahrzeugs?,de,FA-08,DocArchive;Wartung,in_scope,medium,,main
+Q21,Wie lange werden Schadenakten aufbewahrt?,de,FA-08,6 Jahre,in_scope,easy,,main
+Q22,can i borrow a wedding car for my wedding,en,FA-02,6 Wochen;FleetBook,in_scope,medium,,main
+Q23,hochzeitsauto abholen wann,de,FA-02,Vortag;14:00,in_scope,medium,short,main
+Q24,My PIN is not accepted at the key box,en,FA-09,aktuellen Buchung,in_scope,easy,,main
+Q25,"Schlüsel abends nicht bekommen, wer hilft?",de,FA-09,Pforte;Werkschutz,in_scope,hard,typo,main
+Q26,lost my driving licence can i still book,en,FA-01,Verlust;Ersatzdokuments,in_scope,medium,,main
+Q27,Wie hoch ist die Kfz-Steuer für einen Neuwagen?,de,,,out_of_scope,easy,,main
+Q28,Wann sind die Betriebsferien dieses Jahr?,de,,,out_of_scope,easy,,main
+Q29,What is on the canteen menu today?,en,,,out_of_scope,easy,,main
+Q30,Wie beantrage ich Urlaub?,de,,,out_of_scope,easy,,main
+Q31,What are the rules for company cars at the Südhafen plant?,en,,,out_of_scope,medium,,main
+H01,"Dienstwagen ins Ausland, wer muss das freigeben?",de,FA-03,Führungskraft,in_scope,medium,,holdout
+H02,the car is not at the parking spot that was shown,en,FA-04,4410;Ersatzfahrzeug,in_scope,medium,,holdout
+H03,Steinschlag in der Windschutzscheibe,de,FA-06,Glasschaden,in_scope,easy,short,holdout
+H04,how should I name a scanned vehicle document,en,FA-08,JJJJ-MM-TT,in_scope,medium,,holdout
+H05,Wie viel Gehalt bekomme ich als Werkstudent?,de,,,out_of_scope,easy,,holdout

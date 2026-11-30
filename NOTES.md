@@ -40,3 +40,27 @@ Surprises:
   questions is often "Häufige Probleme" instead of "Ablauf".
 - An out-of-scope question that shares fleet words (Kfz-Steuer, Neuwagen) scores as high as
   real questions. A single similarity threshold may not separate them; Phase 6 will measure it.
+
+## Phase 6 - Test set and run 1
+- 31 main questions (21 German, 10 English; 26 in scope, 5 out of scope; 6 with typos or very
+  short wording; 5 multi-step) plus 5 unseen holdout questions kept for the final run.
+  Expected document and facts were written from the documents before any answer was seen.
+- Labels: a strict rule gives the first label (right cited document + share of expected facts),
+  then every embedding answer was reviewed by hand. Changed: Q10 failure type -> document,
+  Q22 wrong -> partly. Notes are in the `review_note` column of the run CSV.
+- No API key on the build PC, so run 1 compares keyword baseline and embedding retrieval-only.
+
+| Variant | Top-3 hit | Correct | Correct or partly | Source right | OOS refused | In-scope refused |
+|---|---|---|---|---|---|---|
+| keyword baseline (TF-IDF) | 0.92 | 0.15 | 0.27 | 0.77 | 0/5 | 0/26 |
+| embedding, retrieval-only | 0.92 | 0.35 | 0.46 | 0.76 | 1/5 | 1/26 |
+
+What failed most and why (21 misses): **retrieval, 15** - the right document is almost always
+found (top-3 hit 0.92) but the single quoted passage is a neighbouring section ("Buchungsregeln",
+"Erforderliche Unterlagen") instead of the one with the facts. **Threshold, 5** - out-of-scope
+questions that share fleet words (Kfz-Steuer, Betriebsferien, company cars at another plant)
+score 0.40-0.63, as high as real questions; one typo question (Q25) scored 0.24 and was refused.
+**Document, 1** - "every 6 months" sits in Geltungsbereich instead of in the steps.
+Fix first: the retrieval group - show more of the best document, not one passage.
+Embedding search does **not** beat TF-IDF on the top-3 hit rate (tie at 0.92); it wins on
+answer quality because it picks better passages.

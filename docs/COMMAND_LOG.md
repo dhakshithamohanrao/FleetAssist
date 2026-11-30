@@ -36,3 +36,11 @@ Result: 19 passed. Manual check of 12 questions: see `NOTES.md`.
 ```powershell
 .venv\Scripts\streamlit run app\Home.py --server.port 8601
 ```
+Result: chat answers with sources; out-of-scope "Einkommensteuer" refused; thumbs click wrote one row to `data/feedback.csv`.
+
+## Phase 6 - Evaluation run 1
+```powershell
+.venv\Scripts\python pipelines\run_eval.py --name run1
+.venv\Scripts\python pipelines\run_eval.py --summarize data\eval\results\run_run1_20261130_1851.csv   # after hand review
+```
+Result: see `data/eval/results/summary_run1.csv` and NOTES.md (Phase 6).
