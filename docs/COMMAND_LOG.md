@@ -62,3 +62,10 @@ Results: `data/eval/results/summary_run1..4.csv`, `summary_final.csv`; table in 
 .\scripts\run_all.ps1          # index, tests, evaluation (local_check, not committed), then the app
 ```
 Or in VS Code: Ctrl+Shift+P -> "Tasks: Run Task" -> "FleetAssist: run everything".
+
+## Phase 8 - Documentation
+```powershell
+.venv\Scripts\python -m pytest -q                 # 24 passed
+.venv\Scripts\streamlit run app\Home.py --server.port 8601
+# screenshots taken with headless Chrome into docs\screenshots\
+```

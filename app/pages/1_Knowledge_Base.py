@@ -20,7 +20,10 @@ st.caption(f"{len(docs)} process documents for the fictional Werk Nordhafen. "
            "These are the only texts FleetAssist answers from.")
 
 labels = {f"{d['doc_id']} · {d['title']}": d for d in docs}
-doc = labels[st.selectbox("Document", list(labels))]
+names = list(labels)
+wanted = st.query_params.get("doc", "")              # direct link: ?doc=FA-09
+start = next((i for i, n in enumerate(names) if n.startswith(wanted)), 0) if wanted else 0
+doc = labels[st.selectbox("Document", names, index=start)]
 
 with st.container(horizontal=True):
     st.badge(f"Owner: {doc['owner_role']}", icon=":material/person:", color="blue")
@@ -29,7 +32,12 @@ with st.container(horizontal=True):
 
 diagram = resolve("data/diagrams") / f"{doc['doc_id']}.png"
 if diagram.exists():
-    st.image(str(diagram), caption=f"Flowchart {doc['doc_id']}")
-
-st.markdown(doc["body"])
+    text_col, chart_col = st.columns([3, 2], gap="large")
+    with chart_col:
+        st.markdown(f"**Flowchart {doc['doc_id']}**")
+        st.image(str(diagram))
+else:
+    text_col = st.container()
+with text_col:
+    st.markdown(doc["body"])
 footer()
