@@ -1,0 +1,39 @@
+{
+  // Run any of these in the VS Code terminal: Ctrl+Shift+P -> "Tasks: Run Task" -> pick one.
+  "version": "2.0.0",
+  "options": { "cwd": "${workspaceFolder}" },
+  "tasks": [
+    {
+      "label": "FleetAssist: install packages",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe -m pip install -r requirements.txt",
+      "problemMatcher": []
+    },
+    {
+      "label": "FleetAssist: build index",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe pipelines\\build_index.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "FleetAssist: run tests",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe -m pytest -q",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "FleetAssist: run evaluation",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\python.exe pipelines\\run_eval.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "FleetAssist: start chat app",
+      "type": "shell",
+      "command": "${workspaceFolder}\\.venv\\Scripts\\streamlit.exe run app\\Home.py",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}
