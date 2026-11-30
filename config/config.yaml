@@ -19,8 +19,12 @@ retrieval:
 
 generation:
   mode: llm                # llm or retrieval_only (llm falls back to retrieval_only without a key)
-  model: claude-opus-5-5
-  effort: low              # short grounded answers do not need deep thinking
+  provider: gemini         # gemini (GEMINI_API_KEY, Google AI Studio) or anthropic (ANTHROPIC_API_KEY)
+  models:
+    gemini: gemini-3.5-flash-lite
+    anthropic: claude-opus-5-5
+  effort: low              # anthropic only: short grounded answers do not need deep thinking
+  min_interval_s: 4.5      # evaluation only: space model calls to stay inside the free Gemini quota
   max_tokens: 2000
   retrieval_only_passages: 2   # run 2 fix: quote the best two passages of the best document (run 1: 1)
 

@@ -82,7 +82,7 @@ def answer(question: str, mode: str | None = None, res: Resources | None = None)
         relevant = steps_first(q, relevant, q_vec, res.index)
     notice = ""
     if mode == "llm":
-        if not has_api_key():
+        if not has_api_key(cfg["generation"]):
             mode, notice = "retrieval_only", "No API key found, so this is the best matching passage."
         else:
             try:

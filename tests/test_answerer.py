@@ -36,6 +36,7 @@ def test_empty_or_too_long_input_gives_a_message(q):
 
 def test_llm_mode_without_key_falls_back(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
     from src.generation.answerer import answer
     r = answer("Wie buche ich ein Poolfahrzeug?", mode="llm")
     assert r["mode"] == "retrieval_only" and r["notice"]

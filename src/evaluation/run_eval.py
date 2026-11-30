@@ -3,7 +3,7 @@
 Variants
 - keyword_baseline:          TF-IDF search, best passage quoted, no refusal guard
 - embedding_retrieval_only:  answer(mode="retrieval_only") - what the app shows without a key
-- embedding_llm:             answer(mode="llm") - only when ANTHROPIC_API_KEY is set
+- embedding_llm:             answer(mode="llm") - only when the provider's key is in .env
 
 Each run writes data/eval/results/run_<name>_<YYYYMMDD_HHMM>.csv (config values in the first
 '#' lines) and summary_<name>.csv. Labels start from metrics.auto_label and are then reviewed
@@ -17,7 +17,9 @@ import pandas as pd
 
 from src.evaluation.metrics import auto_label, keyword_share, keywords, summarize, top3_hit_rate
 from src.generation.answerer import answer, load_resources, quote_best
-from src.generation.llm_client import has_api_key
+import time
+
+from src.generation.llm_client import has_api_key, model_name, provider
 from src.retrieval.keyword_baseline import KeywordIndex
 from src.retrieval.retriever import search
 from src.utils.helpers import resolve
@@ -61,17 +63,19 @@ def run_variants(questions: list[dict], log=print) -> tuple[pd.DataFrame, dict]:
     emb_hits = [search(q["question"], res.index, res.embedder, res.glossary, top_k)
                 for q in questions]
     hit_rates["embedding_retrieval_only"] = top3_hit_rate(questions, emb_hits)
-    variants = ["embedding_retrieval_only"] + (["embedding_llm"] if has_api_key() else [])
+    variants = ["embedding_retrieval_only"] + (["embedding_llm"] if has_api_key(res.cfg["generation"]) else [])
     for variant in variants:
         hit_rates[variant] = hit_rates["embedding_retrieval_only"]
         mode = "llm" if variant == "embedding_llm" else "retrieval_only"
         for q, hits in zip(questions, emb_hits):
             r = answer(q["question"], mode=mode, res=res)
+            if mode == "llm":
+                time.sleep(res.cfg["generation"].get("min_interval_s", 0))
             rows.append(_row(variant, q, [h["doc_id"] for h in hits[:3]], r["best_score"],
                              r["refused"], r["sources"], r["answer"], r["mode"]))
         log(f"{variant} done")
-    if not has_api_key():
-        log("embedding_llm skipped: no ANTHROPIC_API_KEY in .env")
+    if not has_api_key(res.cfg["generation"]):
+        log(f"embedding_llm skipped: no API key for {provider(res.cfg['generation'])} in .env")
     return pd.DataFrame(rows), hit_rates
 
 
@@ -85,7 +89,7 @@ def write_run(df: pd.DataFrame, hit_rates: dict, cfg: dict, name: str) -> tuple[
               f"# top_k: {cfg['retrieval']['top_k']}",
               f"# min_similarity: {cfg['retrieval']['min_similarity']}",
               f"# max_words: {cfg['chunking']['max_words']}",
-              f"# llm_model: {cfg['generation']['model']}",
+              f"# llm_model: {provider(cfg['generation'])}/{model_name(cfg['generation'])}",
               "# hit_rates: " + ", ".join(f"{k}={v:.3f}" for k, v in hit_rates.items())]
     path.write_text("\n".join(header) + "\n" + df.to_csv(index=False), encoding="utf-8")
     return path, write_summary(path)

@@ -40,11 +40,11 @@ if "messages" not in st.session_state:
 # ---------- sidebar ----------
 with st.sidebar:
     st.subheader("FleetAssist")
-    key = has_api_key()
+    key = has_api_key(res.cfg["generation"])
     use_llm = st.toggle("Language model answers", value=key, disabled=not key,
                         help="Off: show the best matching document passage (no API key needed).")
     if not key:
-        st.caption(":material/key_off: No API key in `.env`, so answers are the best matching "
+        st.caption(":material/key_off: No API key in `.env` (GEMINI_API_KEY), so answers are the best matching "
                    "passage (retrieval-only mode).")
     st.markdown("**Try an example**")
     for q in EXAMPLES:
